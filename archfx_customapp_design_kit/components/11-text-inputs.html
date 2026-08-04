@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Text input" subtitle="Default, focus and error" viewport="700x325" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../preview/card.css">
+<style> .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; align-items: start; } </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="afx-field">
+      <label class="afx-label">Line name</label>
+      <input class="afx-input" placeholder="e.g. SMT Line 3" value="SMT Line 3">
+    </div>
+    <div class="afx-field">
+      <label class="afx-label">Focus</label>
+      <input class="afx-input" value="92.4" style="border-color:var(--brand-500);box-shadow:0 0 0 3px var(--brand-50)">
+      <span class="afx-help">Helper text</span>
+    </div>
+    <div class="afx-field">
+      <label class="afx-label">Error</label>
+      <input class="afx-input afx-input--error" value="—">
+      <span class="afx-help afx-help--error">Value is required</span>
+    </div>
+  </div>
+  <div class="use">
+    <p><b class="k">Anatomy</b><code>.afx-field</code> wraps a <code>.afx-label</code>, the <code>.afx-input</code>, and optional <code>.afx-help</code>. Labels sit above the field in sentence case — never use the placeholder as the label.</p>
+    <p><b class="k">Placeholders and help</b>Placeholder shows an example of a valid value ("e.g. SMT Line 3"), not an instruction. Helper text explains the constraint before the user hits it.</p>
+    <p><b class="k">Errors</b>On error the border turns red and the helper text is replaced by what to do: "Enter a line name". State the fix, not the failure.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Custom App Template" description="CustomApp starter: white Arch host bar with hairline border, matching the ArchFX product shell. Structure only, no scripting." -->
+<helmet><script src="./ds-base.js"></script><style>body{margin:0;background:var(--slate-50)}a{color:var(--brand-500)}a:hover{color:var(--brand-600)}.afx-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.afx-spin{animation:afx-rot 1s linear infinite}@keyframes afx-rot{to{transform:rotate(360deg)}}.afx-dot--pulse{animation:afx-beat 1.6s infinite}@keyframes afx-beat{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 5px transparent}100%{box-shadow:0 0 0 0 transparent}}</style></helmet>
+<div style="min-height:100vh;font-family:'Lato',sans-serif;color:var(--slate-900)">
+<div style="background:#fff;border-bottom:1px solid var(--slate-200)">
+<div style="max-width:1080px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:10px">
+<div style="width:20px;height:20px;flex:none;border-radius:5px;background:var(--brand-500);display:flex;align-items:center;justify-content:center"><img src="../../assets/arch-logo.svg" alt="Arch" style="height:11px;width:auto;display:block;filter:brightness(0) invert(1)"></div>
+<nav style="display:flex;align-items:center;gap:8px;line-height:1">
+<span style="font-size:13px;font-weight:700;letter-spacing:0;color:var(--slate-900);white-space:nowrap">Arch Systems</span>
+<span style="color:var(--slate-300);font-size:11px" aria-hidden="true">/</span>
+<a href="../" style="font-size:11.5px;color:var(--slate-600);text-decoration:none;white-space:nowrap">Custom apps</a>
+</nav>
+<span style="margin-left:auto;font-size:11.5px;color:var(--slate-600);white-space:nowrap">Customer Name</span>
+</div>
+</div>
+<div style="max-width:1080px;margin:0 auto;padding:32px 28px 72px">
+<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:28px;font-weight:500;line-height:1.4">My App Name</h1>
+<span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--slate-600);white-space:nowrap">v1.0.0</span>
+</div>
+<p style="margin:6px 0 0;font-size:14px;color:var(--slate-600);max-width:70ch">One-line subtitle stating what this app does and who it is for.</p>
+<div style="margin-top:32px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--slate-600)">Content area — variant 1 · full width</div>
+<div style="margin-top:10px;padding:28px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;min-height:180px">
+<div style="font-size:13px;font-weight:700;margin-bottom:6px">Main content</div>
+<div style="font-size:12.5px;color:var(--slate-600);line-height:1.5;max-width:70ch">Use full width when the output is one thing: a table, a report, a single result set. Nothing competes for attention, so the content can breathe.</div>
+</div>
+<div style="margin-top:32px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--slate-600)">Content area — variant 2 · sidebar left (1/4 + 3/4)</div>
+<div style="margin-top:10px;display:grid;grid-template-columns:1fr 3fr;gap:16px;align-items:start">
+<div style="padding:20px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;min-height:200px">
+<div style="font-size:13px;font-weight:700;margin-bottom:6px">Sidebar</div>
+<div style="font-size:12.5px;color:var(--slate-600);line-height:1.5">Use the narrow ratio when the controls are a short list — a few filters or links. <b>Controls only, never content.</b></div>
+</div>
+<div style="padding:20px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;min-height:200px">
+<div style="font-size:13px;font-weight:700;margin-bottom:6px">Main content</div>
+<div style="font-size:12.5px;color:var(--slate-600);line-height:1.5;max-width:70ch">Gives the output nearly full width while keeping navigation in view. Use this when the main area holds a wide table or chart.</div>
+</div>
+</div>
+<div style="margin-top:32px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--slate-600)">Content area — variant 3 · sidebar right (3/4 + 1/4)</div>
+<div style="margin-top:10px;display:grid;grid-template-columns:3fr 1fr;gap:16px;align-items:start">
+<div style="padding:20px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;min-height:200px">
+<div style="font-size:13px;font-weight:700;margin-bottom:6px">Main content</div>
+<div style="font-size:12.5px;color:var(--slate-600);line-height:1.5;max-width:70ch">Leads the page at full reading width. Use this when the right rail is a thin strip of metadata rather than a working panel.</div>
+</div>
+<div style="padding:20px;background:#fff;border:1px solid var(--slate-200);border-radius:8px;min-height:200px">
+<div style="font-size:13px;font-weight:700;margin-bottom:6px">Sidebar</div>
+<div style="font-size:12.5px;color:var(--slate-600);line-height:1.5">Short summaries, legends, timestamps. Keep it scannable — anything longer belongs in the main area.</div>
+</div>
+</div>
+<div style="margin-top:36px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--slate-600)">States — keep the one you need, delete the rest</div>
+<div style="margin-top:10px;display:grid;gap:12px">
+<div style="padding:40px 20px;background:#fff;border:1px dashed var(--slate-300);border-radius:8px;text-align:center;font-size:13px;color:var(--slate-600);display:flex;flex-direction:column;align-items:center;gap:10px"><i class="fa-solid fa-folder-open" style="font-size:22px;color:var(--slate-300)"></i><span>Nothing to show yet. Say what the reader should do next.</span></div>
+<div class="afx-alert afx-alert--error"><i class="fa-solid fa-circle-exclamation afx-alert__icon"></i><div><div class="afx-alert__title">Something went wrong</div><div class="afx-alert__body">Use <b>Error</b> to state the problem, then the action that resolves it. Error is the only level that means the user is blocked — the thing they asked for did not happen, and it will not happen until they or someone else acts. Never use red for anything they can safely ignore.</div></div></div>
+<div class="afx-alert afx-alert--warning"><i class="fa-solid fa-triangle-exclamation afx-alert__icon"></i><div><div class="afx-alert__title">Results may be incomplete</div><div class="afx-alert__body">Use <b>Warning</b> when the task did succeed, but with a caveat worth knowing — stale data, a partial load, an approaching limit. The user is not blocked; they choose whether to act.</div></div></div>
+<div class="afx-alert afx-alert--success"><i class="fa-solid fa-circle-check afx-alert__icon"></i><div><div class="afx-alert__title">Changes saved</div><div class="afx-alert__body">Use <b>Success</b> to confirm an action the user just took finished cleanly. Use only after a real event, never as a standing message, and let it be dismissible.</div></div></div>
+<div class="afx-alert afx-alert--info"><i class="fa-solid fa-circle-info afx-alert__icon"></i><div><div class="afx-alert__title">Data refreshes every 15 minutes</div><div class="afx-alert__body">Use <b>Info</b> for context the user did not ask for and does not have to act on. If it explains how to read the page, it is Info; if it demands a decision, it is a Warning or an Error.</div></div></div>
+</div>
+<div style="margin-top:36px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--slate-600)">Statuses — one badge, top right of the thing it describes</div>
+<div style="margin-top:10px;padding:18px;background:#fff;border:1px solid var(--slate-200);border-radius:8px">
+<div style="display:grid;gap:16px">
+<div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--slate-600);margin-bottom:8px">Static badges</div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="afx-badge afx-badge--success">Complete</span><span class="afx-badge afx-badge--error">Failed</span><span class="afx-badge afx-badge--warning">Needs review</span><span class="afx-badge afx-badge--info">Scheduled</span><span class="afx-badge afx-badge--neutral">Idle</span></div><div style="margin-top:10px;font-size:12.5px;color:var(--slate-600);line-height:1.5;max-width:70ch">The default: a settled fact about the record. Read the color as the outcome — green finished, red failed, gold finished with a caveat, blue informational, grey not started.</div></div>
+<div style="border-top:1px solid var(--slate-200);padding-top:16px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--slate-600);margin-bottom:8px">Animated badges</div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="afx-badge afx-badge--warning"><i class="fa-solid fa-spinner afx-spin"></i>Connecting</span><span class="afx-badge afx-badge--success"><span class="afx-dot afx-dot--pulse"></span>Connected</span></div><div style="margin-top:10px;font-size:12.5px;color:var(--slate-600);line-height:1.5;max-width:70ch"><b>Spin</b> for work with an end, <b>pulse</b> for a connection holding open. Swap to a static badge the instant it settles — motion left running reads as a hung page.</div></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Spacing" name="Spacing scale" subtitle="Named steps from 4 to 80px" viewport="700x328" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+  .scale { display: flex; align-items: flex-end; gap: 14px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .bar { width: 28px; background: var(--brand-200); border: 1px solid var(--brand-300); border-radius: 2px; }
+  .tok { font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); white-space: nowrap;  }
+  .px { font-size: 11px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="scale">
+    <div class="item"><div class="bar" style="height:4px"></div><span class="px">4</span><span class="tok">xxsm</span></div>
+    <div class="item"><div class="bar" style="height:8px"></div><span class="px">8</span><span class="tok">xsm</span></div>
+    <div class="item"><div class="bar" style="height:12px"></div><span class="px">12</span><span class="tok">sm</span></div>
+    <div class="item"><div class="bar" style="height:16px"></div><span class="px">16</span><span class="tok">md</span></div>
+    <div class="item"><div class="bar" style="height:20px"></div><span class="px">20</span><span class="tok">lg</span></div>
+    <div class="item"><div class="bar" style="height:24px"></div><span class="px">24</span><span class="tok">xlg</span></div>
+    <div class="item"><div class="bar" style="height:28px"></div><span class="px">28</span><span class="tok">xxlg</span></div>
+    <div class="item"><div class="bar" style="height:32px"></div><span class="px">32</span><span class="tok">hg</span></div>
+    <div class="item"><div class="bar" style="height:40px"></div><span class="px">40</span><span class="tok">xhg</span></div>
+    <div class="item"><div class="bar" style="height:80px"></div><span class="px">80</span><span class="tok">xxhg</span></div>
+  </div>
+  <div style="margin-top:14px;font-size:12px;color:var(--fg-muted);font-family:var(--font-mono)">$spacing-*&nbsp;&nbsp;·&nbsp;&nbsp;margins &amp; padding</div>
+  <div class="use">
+    <p><b class="k">Workhorses</b>8, 12, 16, 20, 24 and 32 carry almost every layout. Reach past 32 only to separate whole sections, and below 8 only inside a control.</p>
+    <p><b class="k">Applying it</b>Space with <code>gap</code> on a flex or grid parent rather than margins on children. Pick a step from the scale — never an arbitrary pixel value.</p>
+  </div>
+</body>
+</html>

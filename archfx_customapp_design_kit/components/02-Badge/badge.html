@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Badge" subtitle="afx-badge — always UPPERCASE; semantic tones + categorical families" viewport="700x385" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="../../components.css">
+<link rel="stylesheet" href="../../preview/card.css">
+<style>
+  .lbl { font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; }
+  .sec { margin-bottom:18px; }
+  .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .use { font-size:11px; color:var(--fg-muted); line-height:1.5; margin-top:18px; display:grid; gap:5px; padding-top:14px; border-top:1px solid var(--divider); }
+  .use p { margin:0; }
+  .use b.k { display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--fg-subtle); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script>
+  const { Badge } = window.Test20260602_dc5014;
+  const e = React.createElement;
+  const tones = ["success", "warning", "error", "info", "neutral"];
+  const families = ["brick","orange","amber","yellow","moss","teal","aqua","powderblue","violet","seaweed","lavender","magenta","blush","sand","steelblue","blue","smoke"];
+  function Demo() {
+    return e("div", null,
+      e("div", { className: "sec" },
+        e("p", { className: "lbl" }, "SEMANTIC"),
+        e("div", { className: "row" }, tones.map((t) =>
+          e(Badge, { key: t, tone: t }, t[0].toUpperCase() + t.slice(1))
+        ))
+      ),
+      e("div", { className: "sec", style: { marginBottom: 0, marginTop: 18 } },
+        e("p", { className: "lbl" }, "NON-SEMANTIC: FOR CATEGORIES, TAGS AND FILTERS ONLY"),
+        e("div", { className: "row", style: { gap: 8 } }, families.map((f) =>
+          e("span", {
+            key: f,
+            className: "afx-badge",
+            style: {
+              background: "var(--" + f + "-100)",
+              color: "var(--" + f + "-700)",
+              borderColor: "var(--" + f + "-100)"
+            }
+          }, f)
+        ))
+      )
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(e(Demo));
+</script>
+<div class="use">
+  <p><b class="k">Writing</b>Text always renders uppercase — <code>.afx-badge</code> applies the transform, so author labels in sentence case. One or two words.</p>
+  <p><b class="k">Semantic tones</b>Success, warning and error mark a real state and nothing else. Never color a badge green, gold or red decoratively.</p>
+  <p><b class="k">Categorical families</b>For categories, tags and filter categories — a product line, a site, a defect type — where color only separates values and means nothing good or bad. Recipe: bg = step&nbsp;100 · text = step&nbsp;700 · border = bg (invisible, so both kinds share the same box dimensions). Assign a family per category and keep it stable; use neutral when a label needs no color coding.</p>
+</div>
+</body>
+</html>

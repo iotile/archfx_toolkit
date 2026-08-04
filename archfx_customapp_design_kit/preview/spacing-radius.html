@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Spacing" name="Corner radius" subtitle="Steps from 2 to 16px, plus pill" viewport="700x315" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+  .grid { display: flex; gap: 18px; align-items: flex-end; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .box { width: 84px; height: 72px; background: #fff; border: 1.5px solid var(--brand-400); }
+  .tok { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap;  }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="item"><div class="box" style="border-radius:var(--radius-xs)"></div><span class="tok">xs · 2</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-sm)"></div><span class="tok">sm · 4</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-md)"></div><span class="tok">md · 6</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-lg)"></div><span class="tok">lg · 8</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-xlg)"></div><span class="tok">xlg · 12</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-xxlg)"></div><span class="tok">xxlg · 16</span></div>
+  </div>
+  <div style="margin-top:14px;font-size:12px;color:var(--fg-muted)">rounded-* · buttons &amp; inputs use <b>md (6)</b>, cards use <b>lg (8)</b></div>
+  <div class="use">
+    <p><b class="k">The two you need</b>Buttons and inputs are <code>md</code> (6px); cards and containers are <code>lg</code> (8px). Match nested radii to their container rather than mixing steps in one component.</p>
+    <p><b class="k">Pill</b>Reserved for toggles, status dots and badges. Nothing else in the UI is fully rounded.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Button — anatomy" subtitle="Class recipe, two sizes, icon rules" viewport="700x363" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../preview/card.css">
+<style>
+  .lbl { font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; white-space:nowrap; }
+  .matrix { display:grid; grid-template-columns:auto auto auto auto; gap:9px 12px; align-items:center; justify-content:start; }
+  .matrix .h { font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+  .matrix .rh { font-size:11px; color:var(--fg-muted); font-weight:600; }
+  .matrix .afx-btn { justify-self:start; }
+  .sec { margin-bottom:18px; }
+  .sizes { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .sizes .acap { font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+  .use { font-size:11px; color:var(--fg-muted); line-height:1.5; margin-top:4px; padding-top:14px; border-top:1px solid var(--divider); display:grid; gap:5px; }
+  .use p { margin:0; }
+  .use b.k { display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--fg-subtle); }
+  .is-hover.afx-v-brand.afx-btn--accent { background:var(--brand-600); border-color:var(--brand-600); }
+  .is-active.afx-v-brand.afx-btn--accent { background:var(--brand-700); border-color:var(--brand-700); }
+  .is-hover.afx-v-brand.afx-btn--outlined { background:var(--brand-50); }
+  .is-active.afx-v-brand.afx-btn--outlined { background:var(--brand-100); }
+</style>
+</head>
+<body>
+  <div class="sec">
+    <p class="lbl">SIZE</p>
+    <div class="sizes" style="margin-bottom:10px">
+      <button class="afx-btn afx-v-brand afx-btn--accent"><i class="fa-solid fa-plus"></i>Medium</button>
+      <span class="acap">36px — default</span>
+    </div>
+    <div class="sizes">
+      <button class="afx-btn afx-btn--sm afx-v-brand afx-btn--accent"><i class="fa-solid fa-plus"></i>Small</button>
+      <span class="acap">28px — dense tables &amp; toolbars</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">ICONS</p>
+    <div class="sizes">
+      <button class="afx-btn afx-v-brand afx-btn--accent"><i class="fa-solid fa-plus"></i>Leading icon</button>
+      <button class="afx-btn afx-v-brand afx-btn--outlined">Trailing icon<i class="fa-solid fa-arrow-right"></i></button>
+      <button class="afx-btn afx-v-neutral afx-btn--outlined" aria-label="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
+      <span class="acap">icon-only — needs aria-label</span>
+    </div>
+  </div>
+
+  <div class="use">
+    <p><b class="k">Class recipe</b><code>.afx-btn</code> + one <code>afx-v-*</code> (brand / neutral / error) + one <code>afx-btn--*</code> (accent / filled / outlined / plain), plus <code>--sm</code> for the 28px size.</p>
+    <p><b class="k">Icons</b>Optional and always paired with a label. Leading icon for the action itself (add, save, filter); trailing only for direction (next, external). Icon-only buttons are for dense toolbars and must carry an <code>aria-label</code>.</p>
+  </div>
+</body>
+</html>

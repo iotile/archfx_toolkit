@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Spacing" name="Elevation" subtitle="Soft, low-contrast shadows; borders preferred" viewport="700x321" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+  body { background: var(--bg-subtle); }
+  .grid { display: flex; gap: 22px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .box { width: 120px; height: 76px; background: #fff; border-radius: var(--radius-lg); }
+  .tok { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap;  }
+  .e-xs { box-shadow: var(--shadow-xs); }
+  .e-sm { box-shadow: var(--shadow-sm); }
+  .e-md { box-shadow: var(--shadow-md); }
+  .e-rail { box-shadow: var(--shadow-rail); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="item"><div class="box e-xs"></div><span class="tok">xs</span></div>
+    <div class="item"><div class="box e-sm"></div><span class="tok">sm</span></div>
+    <div class="item"><div class="box e-md"></div><span class="tok">md</span></div>
+    <div class="item"><div class="box e-rail"></div><span class="tok">rail&nbsp;(sidebar)</span></div>
+  </div>
+  <div style="margin-top:14px;font-size:12px;color:var(--fg-muted)">Elevation is soft &amp; low-contrast — the UI prefers hairline borders over heavy shadow.</div>
+  <div class="use">
+    <p><b class="k">Borders first</b>Separate surfaces with a 1px hairline, not a shadow. A card sitting on the page background needs a border and no elevation at all.</p>
+    <p><b class="k">When to elevate</b>Only for surfaces that float above the page and can be dismissed — menus, popovers, modals, toasts. Keep the shadow soft; the collapsed sidebar uses a faint directional edge shadow instead.</p>
+  </div>
+</body>
+</html>

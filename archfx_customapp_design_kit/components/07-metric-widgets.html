@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Metric widget" subtitle="OEE, UPH and yield with a status bar" viewport="700x320" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../preview/card.css">
+<style>
+  .grid { display:flex; gap:16px; }
+  .metric { flex:1; border:1px solid var(--border-default); border-radius: var(--radius-lg); padding:14px 16px; }
+  .metric .ttl { font-size:12px; color: var(--fg-muted); font-weight:700; text-transform:uppercase; letter-spacing:.02em; }
+  .metric .rows { margin-top:10px; display:flex; flex-direction:column; gap:9px; }
+  .mrow { display:flex; align-items:center; gap:8px; }
+  .mrow .bar { width:3px; align-self:stretch; border-radius:2px; }
+  .mrow .val { font-weight:700; font-size:20px; line-height:1.2; }
+  .mrow .lab { margin-left:auto; font-size:15px; color: var(--fg-default); }
+  .note { font-size:11px; color:var(--fg-muted); margin-top:12px; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="metric">
+      <div class="ttl">SMT Line 3</div>
+      <div class="rows">
+        <div class="mrow"><span class="bar" style="background:var(--green-500)"></span><span class="val">92%</span><span class="lab">OEE</span></div>
+        <div class="mrow"><span class="bar" style="background:var(--brand-500)"></span><span class="val">12,480</span><span class="lab">UPH</span></div>
+      </div>
+    </div>
+    <div class="metric">
+      <div class="ttl">SMT Line 7</div>
+      <div class="rows">
+        <div class="mrow"><span class="bar" style="background:var(--gold-500)"></span><span class="val">70%</span><span class="lab">OEE</span></div>
+        <div class="mrow"><span class="bar" style="background:var(--red-500)"></span><span class="val">55%</span><span class="lab">Yield</span></div>
+      </div>
+    </div>
+  </div>
+    <div class="use">
+    <p><b class="k">Anatomy</b>Title in <code>.afx-mini</code> caps, then one row per measure: a status bar, the value in DM Mono, and the unit or measure name small and muted. Value leads, unit trails.</p>
+    <p><b class="k">Status bar</b>Reads as performance against target — green on target, gold at risk, red off target. Brand blue is the neutral choice for a measure with no target. Use tokens, never hex.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* =========================================================================
+   ArchFX Design System — single entry stylesheet.
+   Consumers can link just this one file; it pulls in the full token set,
+   type scale, and component styles in the correct order.
+   ========================================================================= */
+@import "fonts.css";
+@import "colors_and_type.css";
+@import "components.css";

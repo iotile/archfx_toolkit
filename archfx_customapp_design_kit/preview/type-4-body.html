@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Type" name="Body and captions" subtitle="Body 16, small 14, caption 12, mini caps" viewport="700x350" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .blk { display: flex; gap: 16px; align-items: baseline; }
+  .spec { width: 150px; flex: none; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap;  }
+  .p { max-width: 470px; }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="blk"><span class="spec">Body · 16 · Regular</span>
+      <p class="afx-body p" style="margin:0">Paragraph text sets at 16px with a 1.5 line-height. <strong>Strong</strong> uses Lato Bold for emphasis inline.</p></div>
+    <div class="blk"><span class="spec">Small · 14</span><span class="afx-sm">Secondary copy, table cells, and form helper text.</span></div>
+    <div class="blk"><span class="spec">Caption · 12</span><span class="afx-xs muted">Captions, metadata, and dense UI labels.</span></div>
+    <div class="blk"><span class="spec">Mini · 11 · Bold caps</span><span class="afx-mini">Section heading</span></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Sizes</b>Body 16/1.5 is the default. Small 14 for dense tables and secondary rows, caption 12 for metadata and helper text. Nothing user-facing goes below 12.</p>
+    <p><b class="k">Mini caps</b><code>.afx-mini</code> (bold 11, uppercase) is a named exception used only for nav group headings and metric titles — never for body copy, buttons or headings.</p>
+  </div>
+</body>
+</html>

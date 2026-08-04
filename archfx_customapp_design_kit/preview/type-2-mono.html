@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Type" name="Typeface — DM Mono" subtitle="Metrics and tabular figures only" viewport="700x378" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+.wrap{display:flex;gap:20px;align-items:stretch}
+.aa{width:150px;flex:none;background:var(--neutral-800);border-radius:var(--radius-xlg);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:500;font-size:60px}
+.info{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.info .name{font-size:28px;font-weight:900}
+.info .desc{color:var(--fg-muted);font-size:14px;max-width:440px}
+.uses{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.row{display:flex;gap:12px;align-items:baseline;min-height:20px}
+.row .lbl{width:96px;flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-subtle);white-space:nowrap}
+.row .val{font-family:var(--font-mono);font-size:15px;color:var(--fg-default);font-variant-numeric:tabular-nums;white-space:nowrap}
+.no{font-size:12px;color:var(--fg-muted);margin-top:8px}
+.no b{color:var(--error-500)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="aa">01</div>
+<div class="info">
+<div class="name">DM Mono</div>
+<div class="desc">The monospace face — used <strong>only for numbers that must read as data</strong>: KPI values, table figures, durations, deltas. Tabular widths keep digits aligned column-to-column.</div>
+<div class="uses">
+<div class="row"><span class="lbl">Metrics</span><span class="val">12,480 UPH</span></div>
+<div class="row"><span class="lbl">Duration</span><span class="val">2h 28m</span></div>
+<div class="row"><span class="lbl">Delta</span><span class="val">+1.8% WoW</span></div>
+</div>
+<div class="no"><b>Never</b> for body copy, headings, buttons, or labels — those are Lato.</div>
+</div>
+</div>
+  <div class="use">
+    <p><b class="k">Where it belongs</b>Metric values, table numbers, IDs, timestamps and code. Anywhere digits need to line up between rows.</p>
+    <p><b class="k">Where it does not</b>Never body copy, labels, headings or buttons. If the text is read as words rather than compared as values, it is Lato.</p>
+  </div>
+</body>
+</html>

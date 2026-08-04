@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Colors" name="Semantic — Gold" subtitle="Warning · 50–950 · bg 100 · border 300 · text 900" viewport="700x233" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+  .ramp { display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-default); }
+  .sw { height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; gap: 1px; }
+  .sw .st { font-size: 10px; font-family: var(--font-mono); white-space: nowrap; }
+  .sw .hx { font-size: 9.5px; font-family: var(--font-mono); white-space: nowrap; }
+  .meta { display: flex; justify-content: space-between; margin-top: 10px; align-items: baseline; gap: 16px; }
+  .meta .name { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .meta .hex { font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+  .rule { font-size: 11.5px; color: var(--fg-default); line-height: 1.45; margin-top: 10px; }
+  .tok { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-subtle); margin-top: 8px; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="ramp">
+    <div class="sw" style="background:var(--gold-50);color:#1d2124"><span class="st">50</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-100);color:#1d2124"><span class="st">100</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-200);color:#1d2124"><span class="st">200</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-300);color:#1d2124"><span class="st">300</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-400);color:#1d2124"><span class="st">400</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-500);color:#1d2124"><span class="st">500</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-600);color:#1d2124"><span class="st">600</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-700);color:#1d2124"><span class="st">700</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-800);color:#fff"><span class="st">800</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-900);color:#fff"><span class="st">900</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-950);color:#fff"><span class="st">950</span><span class="hx"></span></div>
+  </div>
+  <div class="meta">
+    <span class="name">Gold</span>
+    <span class="hex">bg 100 · border 300 · text 900</span>
+  </div>
+  <div class="rule"><b>Warning only.</b> Drifting metrics, approaching thresholds, items needing review. This is the only yellow with meaning — never reach for it as a general highlight or emphasis color.</div>
+  <div class="tok">Tokens: var(--gold-&lt;step&gt;)</div>
+<script>
+function __hex(c){var m=c.match(/\d+/g);return '#'+m.slice(0,3).map(function(n){return (+n).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+document.querySelectorAll('.sw').forEach(function(sw){var h=sw.querySelector('.hx');if(h)h.textContent=__hex(getComputedStyle(sw).backgroundColor)});
+</script>
+</body>
+</html>

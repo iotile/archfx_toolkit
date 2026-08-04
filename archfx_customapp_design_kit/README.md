@@ -1,0 +1,215 @@
+# ArchFX Custom App Design Kit (EXTERNAL)
+
+A reusable design system for **ArchFX custom apps** by **Arch Systems** ([archsys.io](https://archsys.io)). It captures the brand's colors, typography, spacing, components, and an interactive UI kit so design agents can produce on-brand interfaces and assets.
+
+> [!IMPORTANT]
+> This is a deliberately simplified version of the ArchFX design system, built so that **customers and internal teams can generate custom apps, prototypes and mockups using AI tools** (Claude, Copilot, and similar). It is flat, plain CSS with no build step, so an AI tool can read and reason about it reliably.
+>
+> **✅ Use it for:**
+>
+> - Custom apps
+> - Prototypes and mockups
+>
+> **🚫 Never use it for:**
+>
+> - Production code in the real ArchFX webapp
+>
+> The HTML/CSS/JS components here are NOT a match for the ones used in ArchFX production. Do not copy from this system into the production webapp, and do not treat it as a reference for how production is built.
+
+---
+
+## How to use
+
+**This system is built to be handed to an AI coding tool.** You point the tool at this repository, tell it what you want, and it produces on-brand HTML using the tokens, classes and templates here.
+
+### Preview the components first
+
+On this GitHub page, click the green **Code** button near the top, then **Download ZIP**. Unzip it, then open `ArchFX Design System.html` on your computer — double-click it to open in your browser (or drag it into an open browser window). It's a single self-contained snapshot of every color, type, spacing and component card in this system, so you can get a feel for what's available before asking an AI tool to build anything.
+
+*(Clicking the file from GitHub's file browser just shows the raw source — download it first.)*
+
+### With Claude Code (recommended)
+
+Claude Code reads `SKILL.md` automatically, which points it at everything else.
+
+```bash
+git clone https://github.com/<org>/archfx_customapp_design_kit.git
+cd archfx_customapp_design_kit
+claude
+```
+
+Then ask for what you need, in plain language:
+
+> Use this design system to build a custom app that shows scrap rate by line for the last 7 days. Start from the Custom App Template.
+
+Useful prompts: 
+
+- *"Check my page against the rules in DESIGN.md"* 
+- *"Swap the status badges for the non-semantic families — these are categories, not statuses"* 
+
+### With GitHub Copilot
+
+Copilot auto-loads `.github/copilot-instructions.md` — copy (or symlink) `DESIGN.md` there to have it applied to every completion. Also give Copilot the source files it grounds against: `colors_and_type.css`, `components.css`, `fonts.css` and the `.d.ts` files. Point it at those **sources**, never at the generated `_ds_bundle.js` / `_ds_manifest.json`.
+
+### With Cursor, ChatGPT or another tool
+
+Same idea, no skill support — give the tool the files up front:
+
+1. Open (or paste in) `SKILL.md`, then `DESIGN.md`.
+2. Tell it: *"Follow this design system. Use only the tokens in `colors_and_type.css` and the `.afx-*` classes in `components.css`. Never invent a color or a font."*
+3. Ask for the screen you want, naming a template to start from.
+
+### What to tell the AI, every time
+
+- **Start from a template** in `templates/` rather than a blank page.
+- **Link `styles.css`** — it imports fonts, tokens and components in the right order.
+- **Only tokens** — `var(--brand-500)`, `var(--space-md)`, `.afx-h2`, `.afx-btn`. No raw hex, no other fonts.
+- **Icons** come from Font Awesome 6 Solid; the mark is `assets/arch-logo.svg`.
+- **Semantic colors are for status only** — green, gold and red never decorate.
+
+### By hand
+
+If you are writing the markup yourself: link `styles.css`, build with the tokens and `.afx-*` classes, and copy a folder out of `templates/` as your starting point. Open `index.html` to browse every card in one page.
+
+## Index / manifest
+
+Root files:
+
+| File | What |
+| --- | --- |
+| `index.html` | Browsable HTML index — every card rendered on one page. Open it in a browser. |
+| `ArchFX Design System.html` | Self-contained offline snapshot of every card — open directly in a browser, no repo setup needed. Handy for a quick look before you start working. |
+| `README.md` | This document. |
+| `colors_and_type.css` | All design tokens — color ramps, semantic colors, type scale, spacing, radius, elevation — as CSS variables, plus `.afx-*` type classes. |
+| `components.css` | Reusable component styles: buttons, inputs, badges, alerts, tabs, toggle, checkbox/radio, card. |
+| `styles.css` | Single entry stylesheet — `@import`s fonts, tokens and components in the correct order. |
+| `fonts.css` | Self-hosted Lato `@font-face` set + DM Mono from Google Fonts. |
+| `fonts/` | Lato `.ttf` files (7 weights + italics) and `OFL.txt`, the SIL Open Font License they ship under. |
+| `DESIGN.md` | The full design specification — every token, rule, component and do/don't. The document an AI tool reads to get the design right. |
+| `SKILL.md` | Agent-Skills entry point (works in Claude Code). |
+| `assets/` | Brand assets — `arch-logo.svg` (the “A” mark, direct SVG), `arch-wordmark.png` / `arch-systems-lockup.png` / `arch-sparkle.png` (official lockups), `icons/` (real glyph SVGs). |
+| `preview/` | Design System cards for Colors, Type, Spacing and Brand. |
+| `components/` | Component sources (`NN-<Name>/` with `.jsx` + `.d.ts`) and the Components-group cards, numbered so the tab lists them in a sensible order. |
+| `templates/` | Starting points a consuming project can copy: `custom-app/` (a Custom App shell on the light Arch host bar) and `webapp-archfx-only/` (the interactive ArchFX app recreation). |
+| `.gitignore` | Excludes the compiler-generated artifacts (`_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json`) plus `uploads/`. |
+
+Templates:
+
+- **Custom App Template** (`templates/custom-app/`) — the shell for a customer-built custom app: the white Arch host bar, content-area variants, empty and loading states, alerts and status badges. Structure only, no scripting.
+- **Web App Template** (`templates/webapp-archfx-only/`) — the ArchFX web application itself: sidebar nav (expand/collapse), top bar, KPI Sets dashboard (filters, metric widgets, lines table), Process Insights, React actions, Settings. See its own README.
+
+---
+
+## Caveats
+
+- **Arch-tool icons** are recreations/substitutions — the originals live in the separate *Arch Identity and Logo 2025* Figma. Swap in official assets for production. (The brand **logo / wordmark / sparkle** lockups are now the official PNGs in `assets/`.)
+- **Non-semantic color ramps** — the full primitive palette (23 families, 50–950) is tokenized in `colors_and_type.css` from the source spec; every family runs the complete 50–950 range.
+- **Exact per-token corner-radius px** (`rounded-xs…xxlg`) are approximated; observed values in use (buttons 6, cards 8) are correct.
+- **Fonts** — **Lato** (the primary UI typeface) is **self-hosted** from `/fonts` across all 7 weights (Thin → Black, incl. Medium & SemiBold) with italics, under the SIL Open Font License (`fonts/OFL.txt`). **DM Mono** loads from the Google Fonts CDN (mono numerals only); download its `.ttf` if you need a fully offline build.
+
+> **Scope note:** This system was reconstructed from the *"ArchFX Elements V2"* Figma library (the company's living design system, last updated Jan 2026 by Annette Arabasz). Where the source was variable-driven or externally referenced, that's flagged in the caveats above.
+
+### Sources (store for reference — reader may not have access)
+
+- **Figma (primary source of truth):** *ArchFX Elements V2* — cover node `2847:29`, Colors `1644:3365`, Typography `2419:3471`, Tokens `3376:16184`, Spacing/Radius `2356:2086` / `2356:2368`, Buttons `1708:16418`, Navigation `2403:1901`, Metric Widgets `1981:29843`.
+- **Brand logo & identity** lives in a separate Figma file: *"Arch Identity and Logo 2025"*.
+- **Fonts:** Lato (self-hosted) + DM Mono (Google Fonts). **Icons:** Font Awesome 6. **Components beyond Figma:** Web Awesome. **CSS:** Tailwind. (Per project brief.)
+
+---
+
+## Content fundamentals — voice & copy
+
+ArchFX copy is written in a **clear, calm, and practical** voice. We explain what happened, why it matters, and what the user can do next using concise, specific, and non-blaming language. Text is written for engineers and operators who want helpful answers.
+
+- **Tone** — direct, calm, factual. States a condition and (often) its impact. No hype, no exclamation marks.
+  - *"Reflow zone 4 trending high — peak temperature 6°C above recipe on Line 5. Predicted yield impact: −0.4%."*
+- **Person** — the product speaks about **the system / the assets**, not "you".
+  - Labels are nouns: "Downtime", "First-pass yield", "Lines & cells"
+  - Actions are imperative verbs: "Refresh", "New action", "Assign"
+- **Casing** — sentence case is the default.
+  - **Sentence case** for body, descriptions and most labels: "Lines & cells", "Site name"
+  - **Title case** for product and service names: "Action Manager", "Process Insights", "Product Map"
+  - **Sentence case** for buttons: "Request a demo", "Click here", "Yes, delete"
+  - **ALL CAPS** is a named exception — badges (`.afx-badge`) and `.afx-mini` nav headings / metric titles: "ANALYTICS", "PLANT OEE". Never body copy, buttons or headings.
+- **Numbers are first-class** — values lead, units trail and are de-emphasized.
+  - `92%` large, `OEE` small and muted
+  - Deltas carry sign + direction: `+1.8% WoW`
+  - Monospace (DM Mono) for tabular figures
+- **Dates & times** — ISO is the standard.
+  - `YYYY-MM-DD` (2025-01-26) in tables, exports and structured data
+  - `DD Mon YYYY` (26 Jan 2025) in space-constrained UI
+  - **`DD Month YYYY` (26 January 2025) in prose** — full month names preferred for clarity and translation
+  - Ranges use a spaced en dash: 26 January 2025 – 1 February 2025
+  - Time is 24-hour `HH:MM`; `HH:MM:SS` only when precision is needed
+  - Combined always uses the ISO date: `2025-01-26 14:30`
+  - Relative labels for the last 3 days (Today, Yesterday, 2 days ago), full date beyond that — capitalized only at the start of a sentence
+- **Status language** — short and consistent.
+  - *Running* · *In progress* · *Completed*
+- **No emoji.**
+  - Iconography (Font Awesome) does the lightweight signaling instead
+
+---
+
+## Visual foundations
+
+The aesthetic is **clean industrial SaaS**: white surfaces, hairline borders, a single confident brand blue, and generous structured spacing. Restraint over decoration.
+
+- **Color** — one hero color, everything else neutral.
+  - **Brand blue `#026FB5`** (ramp 50–950, 500 = default)
+  - **Neutral / slate** gray scale for surfaces, text and borders
+  - Status only: green success `#007D00` · amber warning `#C54600` · red error `#CC0F35` · brand blue info
+  - **Non-semantic categorical ramps** (Brick, Amber, Teal, Violet, Steelblue, Smoke, …) for data-viz
+  - Backgrounds flat white / `#F7F8F9` — *no gradients in UI chrome*; the only gradient is inside the logo mark (light-blue → navy)
+- **Typography** — Lato for UI, DM Mono for numbers. 1 rem = 16 px.
+  - **Lato**, 7 weights
+  - Headings = Lato **Medium** (H1 48 → H4 28); H5/H6 = **SemiBold**
+  - Body = **Regular 16/1.5**; buttons = **Bold 16**
+  - Nav mini-headings = Bold 11 uppercase
+  - **DM Mono** for metrics and tabular numbers
+- **Spacing** — roomy, grid-aligned, left-weighted.
+  - Named scale `$spacing-xxsm (4)` → `xxhg (80)`
+  - Workhorses: 8 / 12 / 16 / 20 / 24 / 32
+- **Corner radius** — small and consistent.
+  - Buttons & inputs **6px** (`rounded-md`)
+  - Cards & containers **8px** (`rounded-lg`)
+  - Scale runs `xs 2 → xxlg 16`; nothing is fully pill-shaped except toggles/dots
+- **Borders over shadows** — separate surfaces with hairlines, not elevation.
+  - **1px hairline borders** `#CCD1D4`, divider `#DEE2E6`
+  - Elevation when used is soft and low-contrast: `0 2px 4px rgba(0,0,0,.06)`
+  - The collapsed sidebar uses a faint *directional* right-edge shadow
+- **Cards** — white, 1px border, 8px radius, no/low shadow.
+  - Internal padding 16–18px
+  - Headers separated by a divider line
+- **Hover / press** — step down the ramp; no motion tricks.
+  - Primary: `500 → 600` (hover) → `700` (active)
+  - Neutral buttons: `#5B6167 → #454B50 → #303539`
+  - Subtle/ghost and table rows hover to **brand-50 `#EBF3F9`** (also the active-nav background)
+  - Focus rings = brand-500 border + 3px brand-50 halo
+  - No scale or bounce on press
+- **Animation** — minimal and functional.
+  - Short (\~120–160ms) ease transitions on background/width: sidebar collapse, button states
+  - No decorative or looping motion
+- **Imagery** — this is a data product; essentially **no photography**.
+  - Visual interest comes from charts, metric widgets, status color and the logo mark
+- **Transparency / blur** — rare.
+  - Overlays (menus, modals) sit on solid white with a soft shadow
+  - No heavy glassmorphism
+
+---
+
+## Iconography
+
+- **Font Awesome 6 — Solid** is the primary icon set across the app (40+ instances in the source: `plus`, `chevron-down`, `check-circle`, `exclamation-circle`, etc.). Use it from CDN: `https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css`. Icons render at 14–16px in buttons/links, 18–24px standalone, in neutral-600/700 or the relevant status color.
+- **Custom "Arch tool" glyphs** mark the product modules. These two-tone (navy + blue) glyphs are the `icon-name` values of the **Icons** component: KPI Sets, Process Insights, React, Action Manager, Product Map, Factory Map, OEE, Change Request, Help, Contact Support, Support Center, Feedback — extracted directly from the Arch icon sheet and stored as PNGs in `assets/icons/`. (Re-attach the source Figma for vectors.)
+- **No emoji** and no Unicode-symbol icons.
+- **Logo.** The Arch mark is the **“A” peak** symbol with a blue→navy vertical gradient. `assets/arch-logo.svg` is the **direct SVG** (exact geometry extracted from the nav Figma), used at the top of the sidebar and as the collapsed-nav logo. The official brand lockups (from *Arch Identity and Logo 2025*) are now included as PNGs: `assets/arch-wordmark.png` (horizontal **ARCH** wordmark), `assets/arch-systems-lockup.png` (**ARCH Systems** lockup), and `assets/arch-sparkle.png` (the sparkle accent mark). **Use these official lockups; do not recreate the wordmark.**
+
+---
+
+## Components
+
+Exported React component (available on `window.Test20260602_dc5014` via `_ds_bundle.js`):
+
+- **Badge** — `components/02-Badge/`. Wraps `.afx-badge`; props `tone` (neutral/success/warning/error/info), `dot`, `iconLeft`. Text always renders UPPERCASE.
+
+Everything else — buttons, inputs, alerts, tabs, toggle, checkbox/radio, cards, nav — ships as CSS-only classes in `components.css`; apply the `.afx-*` classes directly. Buttons are the token-driven system: `.afx-btn` + one `afx-v-*` variant + one `afx-btn--*` appearance. The Web App Template is a full app-shell prototype composed from all of these.
