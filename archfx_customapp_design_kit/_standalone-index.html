@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchFX Design System — card catalog</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="preview/card.css">
+<template id="__bundler_thumbnail" data-bg-color="#026fb5">
+<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="80" fill="#026fb5"/><rect x="18" y="21" width="84" height="10" rx="2" fill="#ffffff" opacity=".95"/><rect x="18" y="37" width="58" height="7" rx="2" fill="#ffffff" opacity=".55"/><rect x="18" y="51" width="15" height="8" rx="2.5" fill="#5bd029"/><rect x="37" y="51" width="15" height="8" rx="2.5" fill="#ffd62b"/><rect x="56" y="51" width="15" height="8" rx="2.5" fill="#dc2626"/><rect x="75" y="51" width="15" height="8" rx="2.5" fill="#ffffff" opacity=".4"/></svg>
+</template>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:0;font-family:var(--font-sans);color:var(--fg-default);background:var(--neutral-50);-webkit-font-smoothing:antialiased}
+a{color:var(--brand-600)}a:hover{color:var(--brand-700)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+/* ---- top bar ---- */
+.top{background:#fff;border-bottom:1px solid var(--border-default)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:15px;padding-bottom:15px}
+.top img{height:21px;width:auto;display:block}
+.top .div{width:1px;height:20px;background:var(--border-default)}
+.top h1{margin:0;font-size:14px;font-weight:600;white-space:nowrap;color:var(--fg-muted)}
+.top .ver{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--fg-subtle);white-space:nowrap}
+/* ---- hero ---- */
+.hero{background:#fff;border-bottom:1px solid var(--border-default)}
+.hero .wrap{padding-top:52px;padding-bottom:44px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
+.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--brand-600);margin:0 0 14px}
+.hero h2{margin:0 0 16px;font-size:44px;line-height:1.08;font-weight:500;letter-spacing:-.02em}
+.lede{margin:0 0 22px;font-size:17px;line-height:1.55;color:var(--fg-muted);max-width:56ch;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.stat{display:flex;align-items:baseline;gap:6px;padding:7px 12px;border:1px solid var(--border-default);border-radius:var(--radius-pill);background:var(--neutral-50);font-size:12px;color:var(--fg-muted);white-space:nowrap}
+.stat b{font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--fg-default)}
+/* ---- start panel ---- */
+.start{border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--neutral-50);padding:18px 20px}
+.start h3{margin:0 0 4px;font-size:13px;font-weight:700}
+.start p{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:var(--fg-muted)}
+.cmd{position:relative;background:var(--neutral-900);border-radius:var(--radius-md);padding:12px 14px;overflow:hidden}
+.cmd pre{margin:0;font-family:var(--font-mono);font-size:11.5px;line-height:1.7;color:#e8eef5;white-space:pre;overflow-x:auto}
+.cmd .p{color:var(--brand-vivid-200)}
+.copy{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-family:var(--font-sans);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:4px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.2)}
+.warn{margin-top:14px;display:flex;gap:9px;align-items:flex-start;padding:11px 13px;background:var(--gold-50);border:1px solid var(--gold-200);border-radius:var(--radius-md);font-size:12px;line-height:1.45;color:var(--gold-900)}
+.warn i{margin-top:1px;color:var(--gold-700)}
+/* ---- sticky nav ---- */
+.subnav{position:sticky;top:0;z-index:6;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border-default)}
+.subnav .wrap{display:flex;align-items:center;gap:4px;padding-top:0;padding-bottom:0}
+.subnav a{font-size:15px;font-weight:600;text-decoration:none;color:var(--fg-muted);padding:14px 14px;border-bottom:2px solid transparent;white-space:nowrap}
+.subnav a:hover{color:var(--brand-600)}
+.subnav a.on{color:var(--brand-600);border-bottom-color:var(--brand-500)}
+.subnav .note{margin-left:auto;font-size:11.5px;color:var(--fg-subtle);white-space:nowrap}
+/* ---- sections ---- */
+main{padding-bottom:80px}
+section{padding-top:48px}
+.shead{margin-bottom:18px}
+.shead .r{display:flex;align-items:baseline;gap:10px}
+.shead h2{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.scount{font-family:var(--font-mono);font-size:11px;color:var(--fg-subtle)}
+.shead p{margin:5px 0 0;font-size:13.5px;color:var(--fg-muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden}
+.card>header{padding:13px 18px;background:var(--neutral-50);border-bottom:1px solid var(--border-default);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card h3{margin:0;font-size:14.5px;font-weight:600;white-space:nowrap}
+.csub{margin:0;font-size:12.5px;color:var(--fg-muted)}
+.card .src{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--fg-subtle);white-space:nowrap}
+.cardbody{padding:20px 24px;background:#fff}
+footer{margin-top:72px;border-top:1px solid var(--border-default);background:#fff}
+footer .wrap{padding-top:22px;padding-bottom:40px;font-size:12.5px;line-height:1.6;color:var(--fg-subtle)}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:36px}.hero h2{font-size:34px}}
+
+.c9 .stack{ display:flex; flex-direction:column; gap:14px; }
+.c9 .row{ display:flex; align-items:stretch; gap:14px; }
+.c9 .var{ flex:1; border:1px solid var(--border-default); border-radius:var(--radius-lg); padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+.c9 .var.dark{ background:var(--brand-900); border-color:var(--brand-900); }
+.c9 .var .cap{ font-size:10px; font-family:var(--font-mono); color:var(--fg-subtle); text-align:center; }
+.c9 .var.dark .cap{ color:var(--brand-200); }
+.c9 .sizes{ display:flex; align-items:flex-end; gap:14px; }
+.c9 .lede{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--fg-subtle); }
+
+
+.c10 .lbl{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; white-space: nowrap;  }
+.c10 .grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:14px 8px; }
+.c10 .ic{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+.c10 .ic img{ height:22px; width:auto; }
+.c10 .ic i{ font-size:19px; color:var(--neutral-600); }
+.c10 .ic span{ font-size:10px; color:var(--fg-subtle); text-align:center; line-height:1.2; }
+.c10 .sec{ margin-bottom:16px; }
+
+
+.c11 .ramp{ display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-default); }
+.c11 .sw{ height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; gap: 1px; }
+.c11 .sw .st{ font-size: 10px; font-family: var(--font-mono); white-space: nowrap; }
+.c11 .sw .hx{ font-size: 9.5px; font-family: var(--font-mono); white-space: nowrap; }
+.c11 .meta{ display: flex; justify-content: space-between; margin-top: 10px; align-items: baseline; gap: 16px; }
+.c11 .meta .name{ font-weight: 700; font-size: 14px; white-space: nowrap; }
+.c11 .meta .hex{ font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.c11 .tok{ font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-subtle); margin-top: 8px; white-space: nowrap; }
+
+
+.c12 .ramp{ display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-default); }
+.c12 .sw{ height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; gap: 1px; }
+.c12 .sw .st{ font-size: 10px; font-family: var(--font-mono); white-space: nowrap; }
+.c12 .sw .hx{ font-size: 9.5px; font-family: var(--font-mono); white-space: nowrap; }
+.c12 .meta{ display: flex; justify-content: space-between; margin-top: 10px; align-items: baseline; gap: 16px; }
+.c12 .meta .name{ font-weight: 700; font-size: 14px; white-space: nowrap; }
+.c12 .meta .hex{ font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.c12 .tok{ font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-subtle); margin-top: 8px; white-space: nowrap; }
+
+
+.c13 .ramp{ display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-default); }
+.c13 .sw{ height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; gap: 1px; }
+.c13 .sw .st{ font-size: 10px; font-family: var(--font-mono); white-space: nowrap; }
+.c13 .sw .hx{ font-size: 9.5px; font-family: var(--font-mono); white-space: nowrap; }
+.c13 .meta{ display: flex; justify-content: space-between; margin-top: 10px; align-items: baseline; gap: 16px; }
+.c13 .meta .name{ font-weight: 700; font-size: 14px; white-space: nowrap; }
+.c13 .meta .hex{ font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.c13 .note{ font-size: 11px; color: var(--fg-muted); line-height: 1.4; margin-top: 10px; }
+.c13 .tok{ font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-subtle); margin-top: 8px; white-space: nowrap; }
+
+
+.c14 .ramp{ display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-default); }
+.c14 .sw{ height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; gap: 1px; }
+.c14 .sw .st{ font-size: 10px; font-family: var(--font-mono); white-space: nowrap; }
+.c14 .sw .hx{ font-size: 9.5px; font-family: var(--font-mono); white-space: nowrap; }
+.c14 .meta{ display: flex; justify-content: space-between; margin-top: 10px; align-items: baseline; gap: 16px; }
+.c14 .meta .name{ font-weight: 700; font-size: 14px; white-space: nowrap; }
+.c14 .meta .hex{ font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.c14 .rule{ font-size: 11.5px; color: var(--fg-default); line-height: 1.45; margin-top: 10px; }
+.c14 .tok{ font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-subtle); margin-top: 8px; white-space: nowrap; }
+
+
+.c15 .ramp{ display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-default); }
+.c15 .sw{ height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; gap: 1px; }
+.c15 .sw .st{ font-size: 10px; font-family: var(--font-mono); white-space: nowrap; }
+.c15 .sw .hx{ font-size: 9.5px; font-family: var(--font-mono); white-space: nowrap; }
+.c15 .meta{ display: flex; justify-content: space-between; margin-top: 10px; align-items: baseline; gap: 16px; }
+.c15 .meta .name{ font-weight: 700; font-size: 14px; white-space: nowrap; }
+.c15 .meta .hex{ font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.c15 .rule{ font-size: 11.5px; color: var(--fg-default); line-height: 1.45; margin-top: 10px; }
+.c15 .tok{ font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-subtle); margin-top: 8px; white-space: nowrap; }
+
+
+.c16 .ramp{ display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-default); }
+.c16 .sw{ height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; gap: 1px; }
+.c16 .sw .st{ font-size: 10px; font-family: var(--font-mono); white-space: nowrap; }
+.c16 .sw .hx{ font-size: 9.5px; font-family: var(--font-mono); white-space: nowrap; }
+.c16 .meta{ display: flex; justify-content: space-between; margin-top: 10px; align-items: baseline; gap: 16px; }
+.c16 .meta .name{ font-weight: 700; font-size: 14px; white-space: nowrap; }
+.c16 .meta .hex{ font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.c16 .rule{ font-size: 11.5px; color: var(--fg-default); line-height: 1.45; margin-top: 10px; }
+.c16 .tok{ font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-subtle); margin-top: 8px; white-space: nowrap; }
+
+
+.c17 .row{ display: flex; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--divider); }
+.c17 .row:last-of-type{ border-bottom: none; }
+.c17 .chip{ flex: none; width: 104px; text-align: center; font-family: var(--font-sans); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; border: 1px solid; border-radius: var(--radius-pill); padding: 4px 0; }
+.c17 .txt{ font-size: 12px; color: var(--fg-default); line-height: 1.4; white-space: nowrap; }
+.c17 .txt .fam{ font-weight: 700; }
+.c17 .txt .rec{ font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-muted); white-space: nowrap;  }
+.c17 .h{ font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-subtle); margin: 0 0 6px; }
+.c17 .block{ margin-top: 16px; }
+.c17 .block p{ font-size: 11.5px; color: var(--fg-default); line-height: 1.5; margin: 0; }
+.c17 .no{ color: var(--red-700); }
+
+
+.c18 .grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.c18 .chip{ border: 1px solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden; }
+.c18 .chip .top{ height: 56px; display: flex; align-items: center; justify-content: center; }
+.c18 .chip .top svg{ width: 20px; height: 20px; }
+.c18 .chip .bot{ padding: 8px 10px; }
+.c18 .chip .nm{ font-weight: 700; font-size: 13px; white-space: nowrap;  }
+.c18 .chip .hx{ font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap;  }
+
+
+.c19 .grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+.c19 .sw{ border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border-default); }
+.c19 .sw .tint{ height:38px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; }
+.c19 .sw .bar{ height:10px; }
+
+
+.c23 .wrap{ display: flex; gap: 20px; align-items: stretch; }
+.c23 .aa{ width: 150px; flex: none; background: var(--brand-500); border-radius: var(--radius-xlg); color: #fff;
+        display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 64px; }
+.c23 .info{ display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.c23 .info .name{ font-size: 28px; font-weight: 900; }
+.c23 .info .desc{ color: var(--fg-muted); font-size: 14px; }
+.c23 .weights{ display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+.c23 .weights span{ font-size: 15px; }
+.c23 .w1{font-weight:100}
+.c23 .w3{font-weight:300}
+.c23 .w4{font-weight:400}
+.c23 .w5{font-weight:500}
+.c23 .w6{font-weight:600}
+.c23 .w7{font-weight:700}
+.c23 .w9{font-weight:900}
+
+
+.c24 .wrap{display:flex;gap:20px;align-items:stretch}
+.c24 .aa{width:150px;flex:none;background:var(--neutral-800);border-radius:var(--radius-xlg);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:500;font-size:60px}
+.c24 .info{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.c24 .info .name{font-size:28px;font-weight:900}
+.c24 .info .desc{color:var(--fg-muted);font-size:14px;max-width:440px}
+.c24 .uses{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.c24 .row{display:flex;gap:12px;align-items:baseline;min-height:20px}
+.c24 .row .lbl{width:96px;flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-subtle);white-space:nowrap}
+.c24 .row .val{font-family:var(--font-mono);font-size:15px;color:var(--fg-default);font-variant-numeric:tabular-nums;white-space:nowrap}
+.c24 .no{font-size:12px;color:var(--fg-muted);margin-top:8px}
+.c24 .no b{color:var(--error-500)}
+
+
+.c25 .scale{ display: flex; flex-direction: column; }
+.c25 .line{ display: flex; align-items: baseline; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--divider); }
+.c25 .line:last-child{ border-bottom: none; }
+.c25 .spec{ width: 150px; flex: none; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap;  }
+.c25 .sample{ color: var(--fg-default); white-space: nowrap; }
+
+
+.c26 .stack{ display: flex; flex-direction: column; gap: 14px; }
+.c26 .blk{ display: flex; gap: 16px; align-items: baseline; }
+.c26 .spec{ width: 150px; flex: none; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap;  }
+.c26 .p{ max-width: 470px; }
+
+
+.c20{ background: var(--bg-subtle); }
+.c20 .grid{ display: flex; gap: 22px; }
+.c20 .item{ display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.c20 .box{ width: 120px; height: 76px; background: #fff; border-radius: var(--radius-lg); }
+.c20 .tok{ font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap;  }
+.c20 .e-xs{ box-shadow: var(--shadow-xs); }
+.c20 .e-sm{ box-shadow: var(--shadow-sm); }
+.c20 .e-md{ box-shadow: var(--shadow-md); }
+.c20 .e-rail{ box-shadow: var(--shadow-rail); }
+
+
+.c21 .grid{ display: flex; gap: 18px; align-items: flex-end; }
+.c21 .item{ display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.c21 .box{ width: 84px; height: 72px; background: #fff; border: 1.5px solid var(--brand-400); }
+.c21 .tok{ font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap;  }
+
+
+.c22 .scale{ display: flex; align-items: flex-end; gap: 14px; }
+.c22 .item{ display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.c22 .bar{ width: 28px; background: var(--brand-200); border: 1px solid var(--brand-300); border-radius: 2px; }
+.c22 .tok{ font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); white-space: nowrap;  }
+.c22 .px{ font-size: 11px; font-weight: 700; }
+
+
+.c0 .stack{ display:flex; flex-direction:column; gap:10px; } 
+
+.c27 .lbl{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; }
+.c27 .sec{ margin-bottom:18px; }
+.c27 .row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.c27 .use{ font-size:11px; color:var(--fg-muted); line-height:1.5; margin-top:18px; display:grid; gap:5px; padding-top:14px; border-top:1px solid var(--divider); }
+.c27 .use p{ margin:0; }
+.c27 .use b.k{ display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--fg-subtle); }
+
+
+.c1 .lbl{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; white-space:nowrap; }
+.c1 .matrix{ display:grid; grid-template-columns:auto auto auto auto; gap:9px 12px; align-items:center; justify-content:start; }
+.c1 .matrix .h{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+.c1 .matrix .rh{ font-size:11px; color:var(--fg-muted); font-weight:600; }
+.c1 .matrix .afx-btn{ justify-self:start; }
+.c1 .sec{ margin-bottom:18px; }
+.c1 .sizes{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.c1 .sizes .acap{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+.c1 .use{ font-size:11px; color:var(--fg-muted); line-height:1.5; margin-top:4px; padding-top:14px; border-top:1px solid var(--divider); display:grid; gap:5px; }
+.c1 .use p{ margin:0; }
+.c1 .use b.k{ display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--fg-subtle); }
+.c1 .is-hover.afx-v-brand.afx-btn--accent{ background:var(--brand-600); border-color:var(--brand-600); }
+.c1 .is-active.afx-v-brand.afx-btn--accent{ background:var(--brand-700); border-color:var(--brand-700); }
+.c1 .is-hover.afx-v-brand.afx-btn--outlined{ background:var(--brand-50); }
+.c1 .is-active.afx-v-brand.afx-btn--outlined{ background:var(--brand-100); }
+
+
+.c2 .lbl{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; white-space:nowrap; }
+.c2 .matrix{ display:grid; grid-template-columns:auto auto auto auto; gap:9px 12px; align-items:center; justify-content:start; }
+.c2 .matrix .h{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+.c2 .matrix .rh{ font-size:11px; color:var(--fg-muted); font-weight:600; }
+.c2 .matrix .afx-btn{ justify-self:start; }
+.c2 .sec{ margin-bottom:18px; }
+.c2 .sizes{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.c2 .sizes .acap{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+.c2 .use{ font-size:11px; color:var(--fg-muted); line-height:1.5; margin-top:4px; padding-top:14px; border-top:1px solid var(--divider); display:grid; gap:5px; }
+.c2 .use p{ margin:0; }
+.c2 .use b.k{ display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--fg-subtle); }
+.c2 .is-hover.afx-v-brand.afx-btn--accent{ background:var(--brand-600); border-color:var(--brand-600); }
+.c2 .is-active.afx-v-brand.afx-btn--accent{ background:var(--brand-700); border-color:var(--brand-700); }
+.c2 .is-hover.afx-v-brand.afx-btn--outlined{ background:var(--brand-50); }
+.c2 .is-active.afx-v-brand.afx-btn--outlined{ background:var(--brand-100); }
+
+
+.c3 .lbl{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; white-space:nowrap; }
+.c3 .matrix{ display:grid; grid-template-columns:auto auto auto auto; gap:9px 12px; align-items:center; justify-content:start; }
+.c3 .matrix .h{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+.c3 .matrix .rh{ font-size:11px; color:var(--fg-muted); font-weight:600; }
+.c3 .matrix .afx-btn{ justify-self:start; }
+.c3 .sec{ margin-bottom:18px; }
+.c3 .sizes{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.c3 .sizes .acap{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+.c3 .use{ font-size:11px; color:var(--fg-muted); line-height:1.5; margin-top:4px; padding-top:14px; border-top:1px solid var(--divider); display:grid; gap:5px; }
+.c3 .use p{ margin:0; }
+.c3 .use b.k{ display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--fg-subtle); }
+.c3 .is-hover.afx-v-brand.afx-btn--accent{ background:var(--brand-600); border-color:var(--brand-600); }
+.c3 .is-active.afx-v-brand.afx-btn--accent{ background:var(--brand-700); border-color:var(--brand-700); }
+.c3 .is-hover.afx-v-brand.afx-btn--outlined{ background:var(--brand-50); }
+.c3 .is-active.afx-v-brand.afx-btn--outlined{ background:var(--brand-100); }
+
+
+.c4 .col2{ display:flex; gap:48px; }
+.c4 .opt{ display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:14px; } 
+
+.c5 .grid{ display:flex; gap:16px; }
+.c5 .metric{ flex:1; border:1px solid var(--border-default); border-radius: var(--radius-lg); padding:14px 16px; }
+.c5 .metric .ttl{ font-size:12px; color: var(--fg-muted); font-weight:700; text-transform:uppercase; letter-spacing:.02em; }
+.c5 .metric .rows{ margin-top:10px; display:flex; flex-direction:column; gap:9px; }
+.c5 .mrow{ display:flex; align-items:center; gap:8px; }
+.c5 .mrow .bar{ width:3px; align-self:stretch; border-radius:2px; }
+.c5 .mrow .val{ font-weight:700; font-size:20px; line-height:1.2; }
+.c5 .mrow .lab{ margin-left:auto; font-size:15px; color: var(--fg-default); }
+.c5 .note{ font-size:11px; color:var(--fg-muted); margin-top:12px; }
+
+
+.c6 .nav{ width: 240px; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 8px; background:#fff; }
+.c6 .link{ display:flex; align-items:center; gap:10px; height:36px; padding:6px 8px; border-radius: var(--radius-sm); font-size:16px; color: var(--neutral-800); }
+.c6 .link i{ width:24px; text-align:center; color: var(--neutral-600); }
+.c6 .link--active{ background: var(--brand-50); }
+.c6 .link--active i, .c6 .link--active span{ color: var(--brand-700); }
+.c6 .link .chev{ margin-left:auto; color: var(--fg-subtle); font-size:12px; }
+.c6 .mini{ font-family: var(--font-sans); font-weight:700; font-size:11px; text-transform:uppercase; color: var(--fg-subtle); padding: 8px 8px 4px; letter-spacing:.02em; }
+
+
+.c7 .lbl{ font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; white-space: nowrap;  }
+.c7 .sec{ margin-bottom:20px; }
+.c7 .sec + .sec{ margin-top:36px; }
+.c7 /* Primary (boxed) tabs — one segmented container, .c7 shared edges, .c7 top accent stripe on active */
+  .ptabs{ display:inline-flex; border:1px solid var(--border-default); border-radius:var(--radius-lg); overflow:hidden; background:#fff; }
+.c7 .ptab{ cursor:pointer; border-right:1px solid var(--border-default); user-select:none; }
+.c7 .ptab:last-child{ border-right:none; }
+.c7 .ptab .stripe{ height:6px; background:transparent; }
+.c7 .ptab .txt{ padding:8px 24px; font-family:var(--font-sans); font-weight:700; font-size:16px; color:var(--fg-muted); white-space:nowrap; }
+.c7 .ptab--active{ background:var(--neutral-50); }
+.c7 .ptab--active .stripe{ background:var(--neutral-800); }
+.c7 .ptab--active .txt{ color:var(--fg-default); }
+
+
+.c8 .grid{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; align-items: start; } 
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<img src="assets/arch-systems-lockup.png" alt="Arch Systems">
+<span class="div"></span>
+<h1>Design System · Custom Apps</h1>
+<span class="ver">card catalog · offline copy</span>
+</div></div>
+
+<div class="hero"><div class="wrap">
+<div>
+<p class="eyebrow">Starter kit</p>
+<h2>Design System for Arch Custom Apps</h2>
+<p class="lede">Tokens, type, spacing and components in one place — copy the repository, describe your screen, and let your AI tool do the rest.</p>
+<div class="stats">
+<span class="stat"><b>28</b> cards</span>
+<span class="stat"><b>2</b> templates</span>
+<span class="stat"><b>23</b> color families</span>
+</div>
+</div>
+<div>
+<div class="start">
+<h3>Built to hand to an AI tool</h3>
+<p>Point a coding agent at the repository and describe the screen you want. Claude Code reads <code>SKILL.md</code> on its own.</p>
+<div class="cmd"><button class="copy" type="button">Copy</button><pre><span class="p">$</span> git clone &lt;repo-url&gt;
+<span class="p">$</span> cd archfx_customapp_design_kit
+<span class="p">$</span> claude</pre></div>
+<div class="warn"><i class="fa-solid fa-triangle-exclamation"></i><span><b>Custom apps only.</b> A deliberately simplified system for prototypes and mockups — never a reference for production ArchFX code.</span></div>
+</div>
+</div>
+</div></div>
+
+<div class="subnav"><div class="wrap"><a href="#brand">Brand</a><a href="#colors">Colors</a><a href="#type">Type</a><a href="#spacing">Spacing</a><a href="#components">Components</a><span class="note">Source path shown on every card</span></div></div>
+
+<main class="wrap">
+<section id="brand">
+<div class="shead"><div class="r"><h2>Brand</h2><span class="scount">2 cards</span></div><p>The mark, the lockups and the icon set. Use the supplied assets — never redraw them.</p></div>
+<div class="grid"><article class="card">
+<header><h3>Logo lockup</h3><p class="csub">A mark, sparkle and official ARCH lockups</p><code class="src">preview/brand-1-logo.html</code></header>
+<div class="cardbody c9">
+  <div class="stack">
+    <div class="row">
+      <div class="var">
+        <div class="sizes">
+          <img src="assets/arch-logo.svg" width="52" height="51" alt="">
+          <img src="assets/arch-logo.svg" width="30" height="29" alt="">
+          <img src="assets/arch-logo.svg" width="20" height="20" alt="">
+        </div>
+        <span class="cap">Mark · gradient</span>
+      </div>
+      <div class="var">
+        <img src="assets/arch-logo-flat.svg" width="44" height="43" alt="">
+        <span class="cap">Mark · flat #026FB5</span>
+      </div>
+      <div class="var dark">
+        <img src="assets/arch-logo-white.svg" width="44" height="43" alt="">
+        <span class="cap">Mark · reversed</span>
+      </div>
+      <div class="var">
+        <img src="assets/arch-sparkle.png" width="30" height="30" alt="">
+        <span class="cap">Sparkle accent</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="var">
+        <img src="assets/arch-wordmark.png" height="30" alt="ARCH">
+        <span class="cap">Wordmark lockup (official)</span>
+      </div>
+      <div class="var">
+        <img src="assets/arch-systems-lockup.png" height="30" alt="ARCH Systems">
+        <span class="cap">ARCH Systems lockup (official)</span>
+      </div>
+    </div>
+  </div>
+  <div class="use">
+    <p><b class="k">What is here</b>The “A” peak mark (gradient, flat and reversed), the sparkle accent, and the official ARCH wordmark and ARCH Systems lockups — PNGs from <i>Arch Identity and Logo 2025</i>.</p>
+    <p><b class="k">Rules</b>Use the supplied assets; never recreate the wordmark. The ratio is fixed — resize by setting one dimension and letting the other follow. In a sidebar: the mark when collapsed, the ARCH Systems lockup when expanded.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Iconography</h3><p class="csub">Font Awesome 6 Solid + Arch tool glyphs</p><code class="src">preview/brand-2-icons.html</code></header>
+<div class="cardbody c10">
+  <div class="sec">
+    <p class="lbl">ARCH-TOOL GLYPHS — icon-name property (extracted from source)</p>
+    <div class="grid">
+      <div class="ic"><img src="assets/icons/kpi-sets.png" alt=""><span>KPI Sets</span></div>
+      <div class="ic"><img src="assets/icons/process-insights.png" alt=""><span>Process Insights</span></div>
+      <div class="ic"><img src="assets/icons/react.png" alt=""><span>React</span></div>
+      <div class="ic"><img src="assets/icons/action-manager.png" alt=""><span>Action Manager</span></div>
+      <div class="ic"><img src="assets/icons/product-map.png" alt=""><span>Product Map</span></div>
+      <div class="ic"><img src="assets/icons/factory-map.png" alt=""><span>Factory Map</span></div>
+      <div class="ic"><img src="assets/icons/oee.png" alt=""><span>OEE</span></div>
+      <div class="ic"><img src="assets/icons/change-request.png" alt=""><span>Change Request</span></div>
+      <div class="ic"><img src="assets/icons/help.png" alt=""><span>Help</span></div>
+      <div class="ic"><img src="assets/icons/contact-support.png" alt=""><span>Contact Support</span></div>
+      <div class="ic"><img src="assets/icons/support-center.png" alt=""><span>Support Center</span></div>
+      <div class="ic"><img src="assets/icons/feedback.png" alt=""><span>Feedback</span></div>
+    </div>
+  </div>
+  <div class="sec">
+    <p class="lbl">UI ICONS — Font Awesome 6 Solid</p>
+    <div class="grid">
+      <div class="ic"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></div>
+      <div class="ic"><i class="fa-solid fa-bell"></i><span>Alerts</span></div>
+      <div class="ic"><i class="fa-solid fa-gear"></i><span>Settings</span></div>
+      <div class="ic"><i class="fa-solid fa-chevron-down"></i><span>Chevron</span></div>
+      <div class="ic"><i class="fa-solid fa-plus"></i><span>Add</span></div>
+      <div class="ic"><i class="fa-solid fa-ellipsis"></i><span>More</span></div>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--fg-muted);line-height:1.4">Module glyphs (two-tone navy + blue) are the <b>icon-name</b> values, extracted directly from the Arch icon sheet. General UI actions (search, bell, gear, chevrons) use <b>Font Awesome 6 Solid</b>. No emoji.</div>
+</div>
+</article></div></section>
+<section id="colors">
+<div class="shead"><div class="r"><h2>Colors</h2><span class="scount">9 cards</span></div><p>Brand ramps, the reserved status colors, and 17 non-semantic families for categories.</p></div>
+<div class="grid"><article class="card">
+<header><h3>Brand</h3><p class="csub">50–950 · default 500 = #026FB5</p><code class="src">preview/colors-1-brand.html</code></header>
+<div class="cardbody c11">
+  <div class="ramp">
+    <div class="sw" style="background:var(--brand-50);color:#1d2124"><span class="st">50</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-100);color:#1d2124"><span class="st">100</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-200);color:#1d2124"><span class="st">200</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-300);color:#1d2124"><span class="st">300</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-400);color:#fff"><span class="st">400</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-500);color:#fff"><span class="st">500</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-600);color:#fff"><span class="st">600</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-700);color:#fff"><span class="st">700</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-800);color:#fff"><span class="st">800</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-900);color:#fff"><span class="st">900</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-950);color:#fff"><span class="st">950</span><span class="hx"></span></div>
+  </div>
+  <div class="meta">
+    <span class="name">Brand</span>
+    <span class="hex">default&nbsp;·&nbsp;500&nbsp;=&nbsp;#026FB5</span>
+  </div>
+  <div class="tok">Tokens: var(--brand-&lt;step&gt;)</div>
+<script>
+function __hex(c){var m=c.match(/\d+/g);return '#'+m.slice(0,3).map(function(n){return (+n).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+document.querySelectorAll('.sw').forEach(function(sw){var h=sw.querySelector('.hx');if(h)h.textContent=__hex(getComputedStyle(sw).backgroundColor)});
+</script>
+</div>
+</article>
+<article class="card">
+<header><h3>Brand Vivid</h3><p class="csub">50–950 · default 500 = #008DE7 · not semantic</p><code class="src">preview/colors-2-brand-vivid.html</code></header>
+<div class="cardbody c12">
+  <div class="ramp">
+    <div class="sw" style="background:var(--brand-vivid-50);color:#1d2124"><span class="st">50</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-100);color:#1d2124"><span class="st">100</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-200);color:#1d2124"><span class="st">200</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-300);color:#fff"><span class="st">300</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-400);color:#fff"><span class="st">400</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-500);color:#fff"><span class="st">500</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-600);color:#fff"><span class="st">600</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-700);color:#fff"><span class="st">700</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-800);color:#fff"><span class="st">800</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-900);color:#fff"><span class="st">900</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-vivid-950);color:#fff"><span class="st">950</span><span class="hx"></span></div>
+  </div>
+  <div class="meta">
+    <span class="name">Brand Vivid</span>
+    <span class="hex">default&nbsp;·&nbsp;500&nbsp;=&nbsp;#008DE7</span>
+  </div>
+  <div class="tok">Tokens: var(--brand-vivid-&lt;step&gt;)</div>
+<script>
+function __hex(c){var m=c.match(/\d+/g);return '#'+m.slice(0,3).map(function(n){return (+n).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+document.querySelectorAll('.sw').forEach(function(sw){var h=sw.querySelector('.hx');if(h)h.textContent=__hex(getComputedStyle(sw).backgroundColor)});
+</script>
+</div>
+</article>
+<article class="card">
+<header><h3>Slate</h3><p class="csub">The primary neutral gray — 11 steps, 50–950</p><code class="src">preview/colors-3-slate.html</code></header>
+<div class="cardbody c13">
+  <div class="ramp">
+    <div class="sw" style="background:var(--slate-50);color:#1d2124"><span class="st">50</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-100);color:#1d2124"><span class="st">100</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-200);color:#1d2124"><span class="st">200</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-300);color:#1d2124"><span class="st">300</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-400);color:#1d2124"><span class="st">400</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-500);color:#fff"><span class="st">500</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-600);color:#fff"><span class="st">600</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-700);color:#fff"><span class="st">700</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-800);color:#fff"><span class="st">800</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-900);color:#fff"><span class="st">900</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--slate-950);color:#fff"><span class="st">950</span><span class="hx"></span></div>
+  </div>
+  <div class="meta">
+    <span class="name">Slate</span>
+    <span class="hex">surfaces 50 · borders 200 · subtle text 400 · muted text 600 · body text 900</span>
+  </div>
+  <div class="tok">Tokens: var(--slate-&lt;step&gt;)</div>
+  <div class="note">Slate is the neutral gray used most often — surfaces, text, borders, separators and secondary buttons. The older <code>--neutral-*</code> names are deprecated aliases: they skipped step 500, so every darker name sat one step light (<code>--neutral-800</code> is really <code>--slate-900</code>). Use <code>--slate-*</code>.</div>
+<script>
+function __hex(c){var m=c.match(/\d+/g);return '#'+m.slice(0,3).map(function(n){return (+n).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+document.querySelectorAll('.sw').forEach(function(sw){var h=sw.querySelector('.hx');if(h)h.textContent=__hex(getComputedStyle(sw).backgroundColor)});
+</script>
+</div>
+</article>
+<article class="card">
+<header><h3>Semantic — Green</h3><p class="csub">Success · 50–950 · bg 50 · border 200 · text 700</p><code class="src">preview/colors-4-semantic-green.html</code></header>
+<div class="cardbody c14">
+  <div class="ramp">
+    <div class="sw" style="background:var(--green-50);color:#1d2124"><span class="st">50</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-100);color:#1d2124"><span class="st">100</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-200);color:#1d2124"><span class="st">200</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-300);color:#1d2124"><span class="st">300</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-400);color:#1d2124"><span class="st">400</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-500);color:#1d2124"><span class="st">500</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-600);color:#fff"><span class="st">600</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-700);color:#fff"><span class="st">700</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-800);color:#fff"><span class="st">800</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-900);color:#fff"><span class="st">900</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--green-950);color:#fff"><span class="st">950</span><span class="hx"></span></div>
+  </div>
+  <div class="meta">
+    <span class="name">Green</span>
+    <span class="hex">bg 50 · border 200 · text 700</span>
+  </div>
+  <div class="rule"><b>Success only.</b> Passing checks, healthy assets, resolved actions, positive deltas. A green element must mean the state is good — never use it for a category badge, a tag, a chart series or decoration.</div>
+  <div class="tok">Tokens: var(--green-&lt;step&gt;)</div>
+<script>
+function __hex(c){var m=c.match(/\d+/g);return '#'+m.slice(0,3).map(function(n){return (+n).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+document.querySelectorAll('.sw').forEach(function(sw){var h=sw.querySelector('.hx');if(h)h.textContent=__hex(getComputedStyle(sw).backgroundColor)});
+</script>
+</div>
+</article>
+<article class="card">
+<header><h3>Semantic — Gold</h3><p class="csub">Warning · 50–950 · bg 100 · border 300 · text 900</p><code class="src">preview/colors-5-semantic-gold.html</code></header>
+<div class="cardbody c15">
+  <div class="ramp">
+    <div class="sw" style="background:var(--gold-50);color:#1d2124"><span class="st">50</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-100);color:#1d2124"><span class="st">100</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-200);color:#1d2124"><span class="st">200</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-300);color:#1d2124"><span class="st">300</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-400);color:#1d2124"><span class="st">400</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-500);color:#1d2124"><span class="st">500</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-600);color:#1d2124"><span class="st">600</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-700);color:#1d2124"><span class="st">700</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-800);color:#fff"><span class="st">800</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-900);color:#fff"><span class="st">900</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--gold-950);color:#fff"><span class="st">950</span><span class="hx"></span></div>
+  </div>
+  <div class="meta">
+    <span class="name">Gold</span>
+    <span class="hex">bg 100 · border 300 · text 900</span>
+  </div>
+  <div class="rule"><b>Warning only.</b> Drifting metrics, approaching thresholds, items needing review. This is the only yellow with meaning — never reach for it as a general highlight or emphasis color.</div>
+  <div class="tok">Tokens: var(--gold-&lt;step&gt;)</div>
+<script>
+function __hex(c){var m=c.match(/\d+/g);return '#'+m.slice(0,3).map(function(n){return (+n).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+document.querySelectorAll('.sw').forEach(function(sw){var h=sw.querySelector('.hx');if(h)h.textContent=__hex(getComputedStyle(sw).backgroundColor)});
+</script>
+</div>
+</article>
+<article class="card">
+<header><h3>Semantic — Red</h3><p class="csub">Error / destructive · 50–950 · bg 50 · border 200 · text 700</p><code class="src">preview/colors-6-semantic-red.html</code></header>
+<div class="cardbody c16">
+  <div class="ramp">
+    <div class="sw" style="background:var(--red-50);color:#1d2124"><span class="st">50</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-100);color:#1d2124"><span class="st">100</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-200);color:#1d2124"><span class="st">200</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-300);color:#1d2124"><span class="st">300</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-400);color:#1d2124"><span class="st">400</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-500);color:#fff"><span class="st">500</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-600);color:#fff"><span class="st">600</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-700);color:#fff"><span class="st">700</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-800);color:#fff"><span class="st">800</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-900);color:#fff"><span class="st">900</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--red-950);color:#fff"><span class="st">950</span><span class="hx"></span></div>
+  </div>
+  <div class="meta">
+    <span class="name">Red</span>
+    <span class="hex">bg 50 · border 200 · text 700</span>
+  </div>
+  <div class="rule"><b>Error and destructive only.</b> Faults, failed runs, breached limits, delete and remove actions. Never for branding, accents, or a "hot" end of a data series.</div>
+  <div class="tok">Tokens: var(--red-&lt;step&gt;)</div>
+<script>
+function __hex(c){var m=c.match(/\d+/g);return '#'+m.slice(0,3).map(function(n){return (+n).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+document.querySelectorAll('.sw').forEach(function(sw){var h=sw.querySelector('.hx');if(h)h.textContent=__hex(getComputedStyle(sw).backgroundColor)});
+</script>
+</div>
+</article>
+<article class="card">
+<header><h3>Semantic usage rules</h3><p class="csub">When Green, Gold and Red may and may not be used</p><code class="src">preview/colors-7-semantic-rules.html</code></header>
+<div class="cardbody c17">
+  <p class="h">The three semantic families</p>
+    <div class="row">
+      <div class="chip" style="background:var(--green-50);border-color:var(--green-200);color:var(--green-700)">Success</div>
+      <div class="txt"><span class="fam">Green</span> — Success. <span class="rec">bg 50 · border 200 · text 700</span></div>
+    </div>
+    <div class="row">
+      <div class="chip" style="background:var(--gold-100);border-color:var(--gold-300);color:var(--gold-900)">Warning</div>
+      <div class="txt"><span class="fam">Gold</span> — Warning. <span class="rec">bg 100 · border 300 · text 900</span></div>
+    </div>
+    <div class="row">
+      <div class="chip" style="background:var(--red-50);border-color:var(--red-200);color:var(--red-700)">Error</div>
+      <div class="txt"><span class="fam">Red</span> — Error / destructive. <span class="rec">bg 50 · border 200 · text 700</span></div>
+    </div>
+  <div class="block">
+    <p><b>These colors carry meaning.</b> Green, Gold and Red tell the reader something about <i>state</i>. Using one decoratively makes the interface lie — a green tag on a category reads as "healthy", a red accent reads as "fault".</p>
+  </div>
+  <div class="block">
+    <p class="no"><b>Never use them for:</b> category badges · tags and labels · chart series · buttons that are not destructive · emphasis, highlights or accents · brand expression.</p>
+  </div>
+  <div class="block">
+    <p><b>Use instead:</b> the 17 non-semantic families for categories, tags and data-viz; Brand or Brand Vivid for emphasis and brand expression; Slate for neutral UI.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Semantic status colors</h3><p class="csub">Success, warning, error and info</p><code class="src">preview/colors-8-semantic-status.html</code></header>
+<div class="cardbody c18">
+  <div class="grid">
+    <div class="chip">
+      <div class="top" style="background:var(--success)"><svg viewBox="0 0 16 16" fill="#fff"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.2 5.2L7.3 10.9 4.8 8.4l1-1 1.5 1.5 3-3.5 1 .8z"/></svg></div>
+      <div class="bot"><div class="nm">Success</div><div class="hx">green-600</div></div>
+    </div>
+    <div class="chip">
+      <div class="top" style="background:var(--warning)"><svg viewBox="0 0 16 16" fill="#fff"><path d="M8 1L1 14h14L8 1zm0 4l.9 5h-1.8L8 5zm0 6.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg></div>
+      <div class="bot"><div class="nm">Warning</div><div class="hx">gold-700</div></div>
+    </div>
+    <div class="chip">
+      <div class="top" style="background:var(--error-500)"><svg viewBox="0 0 16 16" fill="#fff"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.9 10.5h-1.8V9.7h1.8v1.8zm0-3.1h-1.8L7 4.5h2l-.1 3.9z"/></svg></div>
+      <div class="bot"><div class="nm">Error</div><div class="hx">#CC0F35</div></div>
+    </div>
+    <div class="chip">
+      <div class="top" style="background:var(--info)"><svg viewBox="0 0 16 16" fill="#fff"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zM7.1 4.5h1.8v1.8H7.1V4.5zm1.8 7H7.1V7.6h1.8v3.9z"/></svg></div>
+      <div class="bot"><div class="nm">Info</div><div class="hx">#026FB5</div></div>
+    </div>
+  </div>
+  <div class="use">
+    <p><b class="k">Reserved meaning</b>Green, gold and red carry status and nothing else — success, warning, error. Info is brand blue. Never use them decoratively, for categories, or for chart series.</p>
+    <p><b class="k">Recipe</b>Surface = the 50 or 100 tint, border = 200 or 300, text and icon = 700 or 900. See the individual green, gold and red cards for the exact steps.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Non-semantic colors</h3><p class="csub">17 categorical families for tags &amp; data-viz</p><code class="src">preview/colors-9-nonsemantic.html</code></header>
+<div class="cardbody c19">
+  <div class="grid">
+    <div class="sw"><div class="tint" style="background:var(--brick-100);color:var(--brick-700)">Brick</div><div class="bar" style="background:var(--brick-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--orange-100);color:var(--orange-700)">Orange</div><div class="bar" style="background:var(--orange-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--amber-100);color:var(--amber-700)">Amber</div><div class="bar" style="background:var(--amber-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--yellow-100);color:var(--yellow-700)">Yellow</div><div class="bar" style="background:var(--yellow-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--moss-100);color:var(--moss-700)">Moss</div><div class="bar" style="background:var(--moss-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--teal-100);color:var(--teal-700)">Teal</div><div class="bar" style="background:var(--teal-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--aqua-100);color:var(--aqua-700)">Aqua</div><div class="bar" style="background:var(--aqua-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--powderblue-100);color:var(--powderblue-700)">Powderblue</div><div class="bar" style="background:var(--powderblue-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--violet-100);color:var(--violet-700)">Violet</div><div class="bar" style="background:var(--violet-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--seaweed-100);color:var(--seaweed-700)">Seaweed</div><div class="bar" style="background:var(--seaweed-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--lavender-100);color:var(--lavender-700)">Lavender</div><div class="bar" style="background:var(--lavender-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--magenta-100);color:var(--magenta-700)">Magenta</div><div class="bar" style="background:var(--magenta-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--blush-100);color:var(--blush-700)">Blush</div><div class="bar" style="background:var(--blush-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--sand-100);color:var(--sand-700)">Sand</div><div class="bar" style="background:var(--sand-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--steelblue-100);color:var(--steelblue-700)">SteelBlue</div><div class="bar" style="background:var(--steelblue-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--blue-100);color:var(--blue-700)">Blue</div><div class="bar" style="background:var(--blue-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--smoke-100);color:var(--smoke-700)">Smoke</div><div class="bar" style="background:var(--smoke-700)"></div></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Shown above</b>Each family as its step&nbsp;100 tint with a step&nbsp;700 shade bar, read live from the tokens. Labels are sentence case — these are specimens, not badges.</p>
+    <p><b class="k">Badge recipe</b>bg = step&nbsp;100 · text = step&nbsp;700 · border = bg.</p>
+    <p><b class="k">Coverage</b>All 23 families are tokenized in <code>colors_and_type.css</code>, each running 50–950.</p>
+  </div>
+</div>
+</article></div></section>
+<section id="type">
+<div class="shead"><div class="r"><h2>Type</h2><span class="scount">4 cards</span></div><p>Lato for everything you read; DM Mono only for numbers that must line up.</p></div>
+<div class="grid"><article class="card">
+<header><h3>Typeface — Lato</h3><p class="csub">Primary UI typeface, seven weights</p><code class="src">preview/type-1-typeface.html</code></header>
+<div class="cardbody c23">
+  <div class="wrap">
+    <div class="aa">Aa</div>
+    <div class="info">
+      <div class="name">Lato</div>
+      <div class="desc">Primary UI typeface · 1&nbsp;rem&nbsp;=&nbsp;16px · self-hosted · 7 weights</div>
+      <div class="weights">
+        <span class="w1">Thin</span>
+        <span class="w3">Light</span>
+        <span class="w4">Regular</span>
+        <span class="w5">Medium</span>
+        <span class="w6">SemiBold</span>
+        <span class="w7">Bold</span>
+        <span class="w9">Black</span>
+      </div>
+    </div>
+  </div>
+  <div class="use">
+    <p><b class="k">Weights in use</b>Regular for body, Medium for H1–H4, SemiBold for H5–H6 and emphasis, Bold for buttons and mini caps. The remaining weights ship for completeness — they are not part of the UI vocabulary.</p>
+    <p><b class="k">Hosting</b>Lato is self-hosted from <code>fonts/</code> under the SIL Open Font License, so builds work offline. 1rem = 16px.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Typeface — DM Mono</h3><p class="csub">Metrics and tabular figures only</p><code class="src">preview/type-2-mono.html</code></header>
+<div class="cardbody c24">
+<div class="wrap">
+<div class="aa">01</div>
+<div class="info">
+<div class="name">DM Mono</div>
+<div class="desc">The monospace face — used <strong>only for numbers that must read as data</strong>: KPI values, table figures, durations, deltas. Tabular widths keep digits aligned column-to-column.</div>
+<div class="uses">
+<div class="row"><span class="lbl">Metrics</span><span class="val">12,480 UPH</span></div>
+<div class="row"><span class="lbl">Duration</span><span class="val">2h 28m</span></div>
+<div class="row"><span class="lbl">Delta</span><span class="val">+1.8% WoW</span></div>
+</div>
+<div class="no"><b>Never</b> for body copy, headings, buttons, or labels — those are Lato.</div>
+</div>
+</div>
+  <div class="use">
+    <p><b class="k">Where it belongs</b>Metric values, table numbers, IDs, timestamps and code. Anywhere digits need to line up between rows.</p>
+    <p><b class="k">Where it does not</b>Never body copy, labels, headings or buttons. If the text is read as words rather than compared as values, it is Lato.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Heading scale</h3><p class="csub">H1–H6 in Lato Medium and SemiBold</p><code class="src">preview/type-3-headings.html</code></header>
+<div class="cardbody c25">
+  <div class="scale">
+    <div class="line"><span class="spec">H1 · 48 · Medium</span><span class="sample afx-h1">Heading H1</span></div>
+    <div class="line"><span class="spec">H2 · 40 · Medium</span><span class="sample afx-h2">Heading H2</span></div>
+    <div class="line"><span class="spec">H3 · 34 · Medium</span><span class="sample afx-h3">Heading H3</span></div>
+    <div class="line"><span class="spec">H4 · 28 · Medium</span><span class="sample afx-h4">Heading H4</span></div>
+    <div class="line"><span class="spec">H5 · 24 · SemiBold</span><span class="sample afx-h5">Heading H5</span></div>
+    <div class="line"><span class="spec">H6 · 20 · SemiBold</span><span class="sample afx-h6">Heading H6</span></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Choosing a level</b>One H1 per screen, the page title. Descend in order and never skip a level to get a size — pick the level the content deserves and let the scale do the rest.</p>
+    <p><b class="k">Style</b>H1–H4 are Lato Medium; H5 and H6 are SemiBold. Headings are sentence case, never ALL CAPS — caps are reserved for badges and <code>.afx-mini</code> nav headings and metric titles.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Body and captions</h3><p class="csub">Body 16, small 14, caption 12, mini caps</p><code class="src">preview/type-4-body.html</code></header>
+<div class="cardbody c26">
+  <div class="stack">
+    <div class="blk"><span class="spec">Body · 16 · Regular</span>
+      <p class="afx-body p" style="margin:0">Paragraph text sets at 16px with a 1.5 line-height. <strong>Strong</strong> uses Lato Bold for emphasis inline.</p></div>
+    <div class="blk"><span class="spec">Small · 14</span><span class="afx-sm">Secondary copy, table cells, and form helper text.</span></div>
+    <div class="blk"><span class="spec">Caption · 12</span><span class="afx-xs muted">Captions, metadata, and dense UI labels.</span></div>
+    <div class="blk"><span class="spec">Mini · 11 · Bold caps</span><span class="afx-mini">Section heading</span></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Sizes</b>Body 16/1.5 is the default. Small 14 for dense tables and secondary rows, caption 12 for metadata and helper text. Nothing user-facing goes below 12.</p>
+    <p><b class="k">Mini caps</b><code>.afx-mini</code> (bold 11, uppercase) is a named exception used only for nav group headings and metric titles — never for body copy, buttons or headings.</p>
+  </div>
+</div>
+</article></div></section>
+<section id="spacing">
+<div class="shead"><div class="r"><h2>Spacing</h2><span class="scount">3 cards</span></div><p>The spacing scale, corner radii and the few places elevation is allowed.</p></div>
+<div class="grid"><article class="card">
+<header><h3>Elevation</h3><p class="csub">Soft, low-contrast shadows; borders preferred</p><code class="src">preview/spacing-elevation.html</code></header>
+<div class="cardbody c20">
+  <div class="grid">
+    <div class="item"><div class="box e-xs"></div><span class="tok">xs</span></div>
+    <div class="item"><div class="box e-sm"></div><span class="tok">sm</span></div>
+    <div class="item"><div class="box e-md"></div><span class="tok">md</span></div>
+    <div class="item"><div class="box e-rail"></div><span class="tok">rail&nbsp;(sidebar)</span></div>
+  </div>
+  <div style="margin-top:14px;font-size:12px;color:var(--fg-muted)">Elevation is soft &amp; low-contrast — the UI prefers hairline borders over heavy shadow.</div>
+  <div class="use">
+    <p><b class="k">Borders first</b>Separate surfaces with a 1px hairline, not a shadow. A card sitting on the page background needs a border and no elevation at all.</p>
+    <p><b class="k">When to elevate</b>Only for surfaces that float above the page and can be dismissed — menus, popovers, modals, toasts. Keep the shadow soft; the collapsed sidebar uses a faint directional edge shadow instead.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Corner radius</h3><p class="csub">Steps from 2 to 16px, plus pill</p><code class="src">preview/spacing-radius.html</code></header>
+<div class="cardbody c21">
+  <div class="grid">
+    <div class="item"><div class="box" style="border-radius:var(--radius-xs)"></div><span class="tok">xs · 2</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-sm)"></div><span class="tok">sm · 4</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-md)"></div><span class="tok">md · 6</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-lg)"></div><span class="tok">lg · 8</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-xlg)"></div><span class="tok">xlg · 12</span></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-xxlg)"></div><span class="tok">xxlg · 16</span></div>
+  </div>
+  <div style="margin-top:14px;font-size:12px;color:var(--fg-muted)">rounded-* · buttons &amp; inputs use <b>md (6)</b>, cards use <b>lg (8)</b></div>
+  <div class="use">
+    <p><b class="k">The two you need</b>Buttons and inputs are <code>md</code> (6px); cards and containers are <code>lg</code> (8px). Match nested radii to their container rather than mixing steps in one component.</p>
+    <p><b class="k">Pill</b>Reserved for toggles, status dots and badges. Nothing else in the UI is fully rounded.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Spacing scale</h3><p class="csub">Named steps from 4 to 80px</p><code class="src">preview/spacing-scale.html</code></header>
+<div class="cardbody c22">
+  <div class="scale">
+    <div class="item"><div class="bar" style="height:4px"></div><span class="px">4</span><span class="tok">xxsm</span></div>
+    <div class="item"><div class="bar" style="height:8px"></div><span class="px">8</span><span class="tok">xsm</span></div>
+    <div class="item"><div class="bar" style="height:12px"></div><span class="px">12</span><span class="tok">sm</span></div>
+    <div class="item"><div class="bar" style="height:16px"></div><span class="px">16</span><span class="tok">md</span></div>
+    <div class="item"><div class="bar" style="height:20px"></div><span class="px">20</span><span class="tok">lg</span></div>
+    <div class="item"><div class="bar" style="height:24px"></div><span class="px">24</span><span class="tok">xlg</span></div>
+    <div class="item"><div class="bar" style="height:28px"></div><span class="px">28</span><span class="tok">xxlg</span></div>
+    <div class="item"><div class="bar" style="height:32px"></div><span class="px">32</span><span class="tok">hg</span></div>
+    <div class="item"><div class="bar" style="height:40px"></div><span class="px">40</span><span class="tok">xhg</span></div>
+    <div class="item"><div class="bar" style="height:80px"></div><span class="px">80</span><span class="tok">xxhg</span></div>
+  </div>
+  <div style="margin-top:14px;font-size:12px;color:var(--fg-muted);font-family:var(--font-mono)">$spacing-*&nbsp;&nbsp;·&nbsp;&nbsp;margins &amp; padding</div>
+  <div class="use">
+    <p><b class="k">Workhorses</b>8, 12, 16, 20, 24 and 32 carry almost every layout. Reach past 32 only to separate whole sections, and below 8 only inside a control.</p>
+    <p><b class="k">Applying it</b>Space with <code>gap</code> on a flex or grid parent rather than margins on children. Pick a step from the scale — never an arbitrary pixel value.</p>
+  </div>
+</div>
+</article></div></section>
+<section id="components">
+<div class="shead"><div class="r"><h2>Components</h2><span class="scount">10 cards</span></div><p>The parts you assemble screens from, each with the rule for when to use it.</p></div>
+<div class="grid"><article class="card">
+<header><h3>Alert</h3><p class="csub">Success, warning, error, info and neutral</p><code class="src">components/01-alerts.html</code></header>
+<div class="cardbody c0">
+  <div class="stack">
+    <div class="afx-alert afx-alert--success"><i class="fa-solid fa-circle-check afx-alert__icon"></i><div><div class="afx-alert__title">Success alert</div><div class="afx-alert__body">Recipe deployed to SMT Line 3.</div></div></div>
+    <div class="afx-alert afx-alert--warning"><i class="fa-solid fa-triangle-exclamation afx-alert__icon"></i><div><div class="afx-alert__title">Warning alert</div><div class="afx-alert__body">Reflow zone 4 trending above recipe.</div></div></div>
+    <div class="afx-alert afx-alert--error"><i class="fa-solid fa-circle-exclamation afx-alert__icon"></i><div><div class="afx-alert__title">Error alert</div><div class="afx-alert__body">Connection to PLC was lost.</div></div></div>
+    <div class="afx-alert afx-alert--info"><i class="fa-solid fa-circle-info afx-alert__icon"></i><div><div class="afx-alert__title">Info alert</div><div class="afx-alert__body">Shift A handover in 15 minutes.</div></div></div>
+    <div class="afx-alert afx-alert--neutral"><i class="fa-solid fa-bell afx-alert__icon"></i><div><div class="afx-alert__title">Neutral alert</div><div class="afx-alert__body">No new events in the last hour.</div></div></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Choosing a level</b><b>Error</b> means the user is blocked or must act. <b>Warning</b> means it worked, with a caveat worth knowing. <b>Success</b> confirms an action just finished. <b>Info</b> is context the user did not ask for and need not act on. <b>Neutral</b> is a quiet system note.</p>
+    <p><b class="k">Writing</b>Title states the condition; body states the impact and the next step. Warnings suggest ("Consider", "Set"); errors command ("Enter", "Upload") and never blame the user.</p>
+    <p><b class="k">Placement</b>At the top of the region the message concerns — not floating over the page. One alert at a time; the most severe wins.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Badge</h3><p class="csub">afx-badge — always UPPERCASE; semantic tones + categorical families</p><code class="src">components/02-Badge/badge.html</code></header>
+<div class="cardbody c27">
+<div class="sec"><p class="lbl">SEMANTIC</p><div class="row"><span class="afx-badge afx-badge--success">Success</span><span class="afx-badge afx-badge--warning">Warning</span><span class="afx-badge afx-badge--error">Error</span><span class="afx-badge afx-badge--info">Info</span><span class="afx-badge afx-badge--neutral">Neutral</span></div></div>
+<div class="sec" style="margin-bottom:0;margin-top:18px"><p class="lbl">NON-SEMANTIC: FOR CATEGORIES, TAGS AND FILTERS ONLY</p><div class="row" style="gap:8px"><span class="afx-badge" style="background:var(--brick-100);color:var(--brick-700);border-color:var(--brick-100)">brick</span><span class="afx-badge" style="background:var(--orange-100);color:var(--orange-700);border-color:var(--orange-100)">orange</span><span class="afx-badge" style="background:var(--amber-100);color:var(--amber-700);border-color:var(--amber-100)">amber</span><span class="afx-badge" style="background:var(--yellow-100);color:var(--yellow-700);border-color:var(--yellow-100)">yellow</span><span class="afx-badge" style="background:var(--moss-100);color:var(--moss-700);border-color:var(--moss-100)">moss</span><span class="afx-badge" style="background:var(--teal-100);color:var(--teal-700);border-color:var(--teal-100)">teal</span><span class="afx-badge" style="background:var(--aqua-100);color:var(--aqua-700);border-color:var(--aqua-100)">aqua</span><span class="afx-badge" style="background:var(--powderblue-100);color:var(--powderblue-700);border-color:var(--powderblue-100)">powderblue</span><span class="afx-badge" style="background:var(--violet-100);color:var(--violet-700);border-color:var(--violet-100)">violet</span><span class="afx-badge" style="background:var(--seaweed-100);color:var(--seaweed-700);border-color:var(--seaweed-100)">seaweed</span><span class="afx-badge" style="background:var(--lavender-100);color:var(--lavender-700);border-color:var(--lavender-100)">lavender</span><span class="afx-badge" style="background:var(--magenta-100);color:var(--magenta-700);border-color:var(--magenta-100)">magenta</span><span class="afx-badge" style="background:var(--blush-100);color:var(--blush-700);border-color:var(--blush-100)">blush</span><span class="afx-badge" style="background:var(--sand-100);color:var(--sand-700);border-color:var(--sand-100)">sand</span><span class="afx-badge" style="background:var(--steelblue-100);color:var(--steelblue-700);border-color:var(--steelblue-100)">steelblue</span><span class="afx-badge" style="background:var(--blue-100);color:var(--blue-700);border-color:var(--blue-100)">blue</span><span class="afx-badge" style="background:var(--smoke-100);color:var(--smoke-700);border-color:var(--smoke-100)">smoke</span></div></div>
+<div class="use">
+  <p><b class="k">Writing</b>Text always renders uppercase — <code>.afx-badge</code> applies the transform, so author labels in sentence case. One or two words.</p>
+  <p><b class="k">Semantic tones</b>Success, warning and error mark a real state and nothing else. Never color a badge green, gold or red decoratively.</p>
+  <p><b class="k">Categorical families</b>For categories, tags and filter categories — a product line, a site, a defect type — where color only separates values and means nothing good or bad. Recipe: bg = step&nbsp;100 · text = step&nbsp;700 · border = bg (invisible, so both kinds share the same box dimensions). Assign a family per category and keep it stable; use neutral when a label needs no color coding.</p>
+</div>
+</div>
+</article>
+<article class="card">
+<header><h3>Button — anatomy</h3><p class="csub">Class recipe, two sizes, icon rules</p><code class="src">components/03a-button-anatomy.html</code></header>
+<div class="cardbody c1">
+  <div class="sec">
+    <p class="lbl">SIZE</p>
+    <div class="sizes" style="margin-bottom:10px">
+      <button class="afx-btn afx-v-brand afx-btn--accent"><i class="fa-solid fa-plus"></i>Medium</button>
+      <span class="acap">36px — default</span>
+    </div>
+    <div class="sizes">
+      <button class="afx-btn afx-btn--sm afx-v-brand afx-btn--accent"><i class="fa-solid fa-plus"></i>Small</button>
+      <span class="acap">28px — dense tables &amp; toolbars</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">ICONS</p>
+    <div class="sizes">
+      <button class="afx-btn afx-v-brand afx-btn--accent"><i class="fa-solid fa-plus"></i>Leading icon</button>
+      <button class="afx-btn afx-v-brand afx-btn--outlined">Trailing icon<i class="fa-solid fa-arrow-right"></i></button>
+      <button class="afx-btn afx-v-neutral afx-btn--outlined" aria-label="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
+      <span class="acap">icon-only — needs aria-label</span>
+    </div>
+  </div>
+
+  <div class="use">
+    <p><b class="k">Class recipe</b><code>.afx-btn</code> + one <code>afx-v-*</code> (brand / neutral / error) + one <code>afx-btn--*</code> (accent / filled / outlined / plain), plus <code>--sm</code> for the 28px size.</p>
+    <p><b class="k">Icons</b>Optional and always paired with a label. Leading icon for the action itself (add, save, filter); trailing only for direction (next, external). Icon-only buttons are for dense toolbars and must carry an <code>aria-label</code>.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Button — appearance</h3><p class="csub">Appearance × variant matrix and when to use each</p><code class="src">components/03b-button-appearance.html</code></header>
+<div class="cardbody c2">
+  <div class="sec">
+    <p class="lbl">APPEARANCE (rows) × VARIANT (cols)</p>
+    <div class="matrix">
+      <span class="h"></span><span class="h">Brand</span><span class="h">Neutral</span><span class="h">Error</span>
+
+      <span class="rh">Accent</span>
+      <button class="afx-btn afx-v-brand afx-btn--accent">Button</button>
+      <button class="afx-btn afx-v-neutral afx-btn--accent">Button</button>
+      <button class="afx-btn afx-v-error afx-btn--accent">Button</button>
+
+      <span class="rh">Filled</span>
+      <button class="afx-btn afx-v-brand afx-btn--filled">Button</button>
+      <button class="afx-btn afx-v-neutral afx-btn--filled">Button</button>
+      <button class="afx-btn afx-v-error afx-btn--filled">Button</button>
+
+      <span class="rh">Outlined</span>
+      <button class="afx-btn afx-v-brand afx-btn--outlined">Button</button>
+      <button class="afx-btn afx-v-neutral afx-btn--outlined">Button</button>
+      <button class="afx-btn afx-v-error afx-btn--outlined">Button</button>
+
+      <span class="rh">Plain</span>
+      <button class="afx-btn afx-v-brand afx-btn--plain">Button</button>
+      <button class="afx-btn afx-v-neutral afx-btn--plain">Button</button>
+      <button class="afx-btn afx-v-error afx-btn--plain">Button</button>
+    </div>
+  </div>
+
+  <div class="use">
+    <p><b class="k">Hierarchy</b><b>Accent + Brand is the primary action</b> — one per view, the thing you want the user to do. <b>Outlined is for secondary actions</b> sitting beside it. Plain for tertiary or in-row actions; Error only for destructive ones.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Button — states</h3><p class="csub">Default · hover · active · disabled</p><code class="src">components/03c-button-states.html</code></header>
+<div class="cardbody c3">
+  <div class="sec">
+    <p class="lbl">DEFAULT / HOVER / ACTIVE / DISABLED</p>
+    <div class="matrix" style="grid-template-columns:auto auto auto auto auto">
+      <span class="h"></span><span class="h">Default</span><span class="h">Hover</span><span class="h">Active</span><span class="h">Disabled</span>
+
+      <span class="rh">Accent</span>
+      <button class="afx-btn afx-v-brand afx-btn--accent">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--accent is-hover">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--accent is-active">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--accent" disabled>Button</button>
+
+      <span class="rh">Outlined</span>
+      <button class="afx-btn afx-v-brand afx-btn--outlined">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--outlined is-hover">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--outlined is-active">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--outlined" disabled>Button</button>
+    </div>
+  </div>
+
+  <div class="use">
+    <p><b class="k">Ramp</b>Hover and active step down the brand ramp — 500 → 600 → 700 for accent; outlined and plain pick up a 50 → 100 tint. Disabled is 50% opacity with <code>not-allowed</code>.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Selection controls</h3><p class="csub">Checkbox, radio and toggle</p><code class="src">components/06-selection.html</code></header>
+<div class="cardbody c4">
+  <div class="col2">
+    <div>
+      <div class="opt"><span class="afx-check afx-check--on"><i class="fa-solid fa-check" style="font-size:11px"></i></span> Checked</div>
+      <div class="opt"><span class="afx-check"></span> Unchecked</div>
+      <div class="opt"><span class="afx-radio afx-radio--on"></span> Radio selected</div>
+      <div class="opt"><span class="afx-radio"></span> Radio</div>
+    </div>
+    <div>
+      <div class="opt"><span class="afx-toggle afx-toggle--on"></span> Toggle on</div>
+      <div class="opt"><span class="afx-toggle"></span> Toggle off</div>
+    </div>
+  </div>
+  <div class="use">
+    <p><b class="k">Choosing a control</b><b>Checkbox</b> for zero or more independent options. <b>Radio</b> for exactly one of a short, visible set. <b>Toggle</b> for a single setting that takes effect immediately — no Save button.</p>
+    <p><b class="k">Labels</b>Always label the control, in sentence case, and make the label itself clickable. Phrase toggles as the state when on ("Email alerts"), never as a question.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Metric widget</h3><p class="csub">OEE, UPH and yield with a status bar</p><code class="src">components/07-metric-widgets.html</code></header>
+<div class="cardbody c5">
+  <div class="grid">
+    <div class="metric">
+      <div class="ttl">SMT Line 3</div>
+      <div class="rows">
+        <div class="mrow"><span class="bar" style="background:var(--green-500)"></span><span class="val">92%</span><span class="lab">OEE</span></div>
+        <div class="mrow"><span class="bar" style="background:var(--brand-500)"></span><span class="val">12,480</span><span class="lab">UPH</span></div>
+      </div>
+    </div>
+    <div class="metric">
+      <div class="ttl">SMT Line 7</div>
+      <div class="rows">
+        <div class="mrow"><span class="bar" style="background:var(--gold-500)"></span><span class="val">70%</span><span class="lab">OEE</span></div>
+        <div class="mrow"><span class="bar" style="background:var(--red-500)"></span><span class="val">55%</span><span class="lab">Yield</span></div>
+      </div>
+    </div>
+  </div>
+    <div class="use">
+    <p><b class="k">Anatomy</b>Title in <code>.afx-mini</code> caps, then one row per measure: a status bar, the value in DM Mono, and the unit or measure name small and muted. Value leads, unit trails.</p>
+    <p><b class="k">Status bar</b>Reads as performance against target — green on target, gold at risk, red off target. Brand blue is the neutral choice for a measure with no target. Use tokens, never hex.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Sidebar nav</h3><p class="csub">Grouped links with an active state</p><code class="src">components/08-sidebar-nav.html</code></header>
+<div class="cardbody c6">
+  <div class="nav">
+    <div class="mini">Analytics</div>
+    <div class="link"><i class="fa-solid fa-chart-line"></i><span>KPI Sets</span></div>
+    <div class="link link--active"><i class="fa-solid fa-lightbulb"></i><span>Process Insights</span><i class="fa-solid fa-chevron-down chev"></i></div>
+    <div class="mini">Shop Floor</div>
+    <div class="link"><i class="fa-solid fa-bolt"></i><span>React</span></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Structure</b>Group links under a short <code>.afx-mini</code> heading in caps. Groups are product areas, not page types. Keep each group to roughly three to seven links.</p>
+    <p><b class="k">Active state</b>Exactly one link is active: brand-50 background, brand-700 icon and label, semibold. Hover is neutral-50. Collapsed, the sidebar shows icons only — every link needs one.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Tab</h3><p class="csub">Primary segmented and secondary underline</p><code class="src">components/10-tabs.html</code></header>
+<div class="cardbody c7">
+  <div class="sec">
+    <p class="lbl">PRIMARY — segmented (grouped in one container)</p>
+    <div class="ptabs">
+      <div class="ptab ptab--active"><div class="stripe"></div><div class="txt">Link 1</div></div>
+      <div class="ptab"><div class="stripe"></div><div class="txt">Link 2</div></div>
+      <div class="ptab"><div class="stripe"></div><div class="txt">Link 3</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <p class="lbl">SECONDARY — underline</p>
+    <div class="afx-tabs">
+      <button class="afx-tab afx-tab--active">Link 1</button>
+      <button class="afx-tab">Link 2</button>
+      <button class="afx-tab">Link 3</button>
+      <button class="afx-tab">Link 4</button>
+    </div>
+  </div>
+  <script>
+document.querySelectorAll('.ptabs').forEach(function(g){g.addEventListener('click',function(e){var t=e.target.closest('.ptab');if(!t||!g.contains(t))return;g.querySelectorAll('.ptab').forEach(function(x){x.classList.toggle('ptab--active',x===t)})})});
+document.querySelectorAll('.afx-tabs').forEach(function(g){g.addEventListener('click',function(e){var t=e.target.closest('.afx-tab');if(!t||!g.contains(t))return;g.querySelectorAll('.afx-tab').forEach(function(x){x.classList.toggle('afx-tab--active',x===t)})})});
+</script>
+  <div class="use">
+    <p><b class="k">Primary vs secondary</b><b>Primary</b> is a segmented container with hairline dividers — use it for the main view switch on a page. <b>Secondary</b> is an underline row — use it for sections within a view already framed by primary tabs. Never two primary rows on one page.</p>
+    <p><b class="k">Behavior</b>Tabs switch views; they never submit or navigate away. Labels are sentence case, one or two words, and the set stays stable — disable a tab rather than hiding it. Try clicking the examples above.</p>
+  </div>
+</div>
+</article>
+<article class="card">
+<header><h3>Text input</h3><p class="csub">Default, focus and error</p><code class="src">components/11-text-inputs.html</code></header>
+<div class="cardbody c8">
+  <div class="grid">
+    <div class="afx-field">
+      <label class="afx-label">Line name</label>
+      <input class="afx-input" placeholder="e.g. SMT Line 3" value="SMT Line 3">
+    </div>
+    <div class="afx-field">
+      <label class="afx-label">Focus</label>
+      <input class="afx-input" value="92.4" style="border-color:var(--brand-500);box-shadow:0 0 0 3px var(--brand-50)">
+      <span class="afx-help">Helper text</span>
+    </div>
+    <div class="afx-field">
+      <label class="afx-label">Error</label>
+      <input class="afx-input afx-input--error" value="—">
+      <span class="afx-help afx-help--error">Value is required</span>
+    </div>
+  </div>
+  <div class="use">
+    <p><b class="k">Anatomy</b><code>.afx-field</code> wraps a <code>.afx-label</code>, the <code>.afx-input</code>, and optional <code>.afx-help</code>. Labels sit above the field in sentence case — never use the placeholder as the label.</p>
+    <p><b class="k">Placeholders and help</b>Placeholder shows an example of a valid value ("e.g. SMT Line 3"), not an instruction. Helper text explains the constraint before the user hits it.</p>
+    <p><b class="k">Errors</b>On error the border turns red and the helper text is replaced by what to do: "Enter a line name". State the fix, not the failure.</p>
+  </div>
+</div>
+</article></div></section>
+</main>
+
+<footer><div class="wrap">
+Arch Systems · ArchFX design system, custom-apps version · standalone offline export.<br>
+Cards are reproduced from <code>components/</code> and <code>preview/</code>; the full rules live in <code>DESIGN.md</code> and <code>SKILL.md</code>.
+</div></footer>
+
+<script>
+document.querySelector('.copy').addEventListener('click',function(){
+  var t=this.parentNode.querySelector('pre').innerText.replace(/^\$ /gm,'');
+  var b=this;
+  function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,done)}else{done()}
+});
+
+var links=[].slice.call(document.querySelectorAll('.subnav a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function spy(){var y=window.scrollY+140,i=0;secs.forEach(function(s,n){if(s&&s.offsetTop<=y)i=n});links.forEach(function(a,n){a.classList.toggle('on',n===i)})}
+window.addEventListener('scroll',spy,{passive:true});spy();
+</script>
+</body>
+</html>

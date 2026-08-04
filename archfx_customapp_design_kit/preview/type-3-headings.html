@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Type" name="Heading scale" subtitle="H1–H6 in Lato Medium and SemiBold" viewport="700x578" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+  .scale { display: flex; flex-direction: column; }
+  .line { display: flex; align-items: baseline; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--divider); }
+  .line:last-child { border-bottom: none; }
+  .spec { width: 150px; flex: none; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); white-space: nowrap;  }
+  .sample { color: var(--fg-default); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="scale">
+    <div class="line"><span class="spec">H1 · 48 · Medium</span><span class="sample afx-h1">Heading H1</span></div>
+    <div class="line"><span class="spec">H2 · 40 · Medium</span><span class="sample afx-h2">Heading H2</span></div>
+    <div class="line"><span class="spec">H3 · 34 · Medium</span><span class="sample afx-h3">Heading H3</span></div>
+    <div class="line"><span class="spec">H4 · 28 · Medium</span><span class="sample afx-h4">Heading H4</span></div>
+    <div class="line"><span class="spec">H5 · 24 · SemiBold</span><span class="sample afx-h5">Heading H5</span></div>
+    <div class="line"><span class="spec">H6 · 20 · SemiBold</span><span class="sample afx-h6">Heading H6</span></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Choosing a level</b>One H1 per screen, the page title. Descend in order and never skip a level to get a size — pick the level the content deserves and let the scale do the rest.</p>
+    <p><b class="k">Style</b>H1–H4 are Lato Medium; H5 and H6 are SemiBold. Headings are sentence case, never ALL CAPS — caps are reserved for badges and <code>.afx-mini</code> nav headings and metric titles.</p>
+  </div>
+</body>
+</html>

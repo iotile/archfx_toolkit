@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Type" name="Typeface — Lato" subtitle="Primary UI typeface, seven weights" viewport="700x279" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+  .wrap { display: flex; gap: 20px; align-items: stretch; }
+  .aa { width: 150px; flex: none; background: var(--brand-500); border-radius: var(--radius-xlg); color: #fff;
+        display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 64px; }
+  .info { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .info .name { font-size: 28px; font-weight: 900; }
+  .info .desc { color: var(--fg-muted); font-size: 14px; }
+  .weights { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .weights span { font-size: 15px; }
+  .w1{font-weight:100}.w3{font-weight:300}.w4{font-weight:400}.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}.w9{font-weight:900}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="aa">Aa</div>
+    <div class="info">
+      <div class="name">Lato</div>
+      <div class="desc">Primary UI typeface · 1&nbsp;rem&nbsp;=&nbsp;16px · self-hosted · 7 weights</div>
+      <div class="weights">
+        <span class="w1">Thin</span>
+        <span class="w3">Light</span>
+        <span class="w4">Regular</span>
+        <span class="w5">Medium</span>
+        <span class="w6">SemiBold</span>
+        <span class="w7">Bold</span>
+        <span class="w9">Black</span>
+      </div>
+    </div>
+  </div>
+  <div class="use">
+    <p><b class="k">Weights in use</b>Regular for body, Medium for H1–H4, SemiBold for H5–H6 and emphasis, Bold for buttons and mini caps. The remaining weights ship for completeness — they are not part of the UI vocabulary.</p>
+    <p><b class="k">Hosting</b>Lato is self-hosted from <code>fonts/</code> under the SIL Open Font License, so builds work offline. 1rem = 16px.</p>
+  </div>
+</body>
+</html>

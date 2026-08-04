@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Alert" subtitle="Success, warning, error, info and neutral" viewport="700x675" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../preview/card.css">
+<style> .stack { display:flex; flex-direction:column; gap:10px; } </style>
+</head>
+<body>
+  <div class="stack">
+    <div class="afx-alert afx-alert--success"><i class="fa-solid fa-circle-check afx-alert__icon"></i><div><div class="afx-alert__title">Success alert</div><div class="afx-alert__body">Recipe deployed to SMT Line 3.</div></div></div>
+    <div class="afx-alert afx-alert--warning"><i class="fa-solid fa-triangle-exclamation afx-alert__icon"></i><div><div class="afx-alert__title">Warning alert</div><div class="afx-alert__body">Reflow zone 4 trending above recipe.</div></div></div>
+    <div class="afx-alert afx-alert--error"><i class="fa-solid fa-circle-exclamation afx-alert__icon"></i><div><div class="afx-alert__title">Error alert</div><div class="afx-alert__body">Connection to PLC was lost.</div></div></div>
+    <div class="afx-alert afx-alert--info"><i class="fa-solid fa-circle-info afx-alert__icon"></i><div><div class="afx-alert__title">Info alert</div><div class="afx-alert__body">Shift A handover in 15 minutes.</div></div></div>
+    <div class="afx-alert afx-alert--neutral"><i class="fa-solid fa-bell afx-alert__icon"></i><div><div class="afx-alert__title">Neutral alert</div><div class="afx-alert__body">No new events in the last hour.</div></div></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Choosing a level</b><b>Error</b> means the user is blocked or must act. <b>Warning</b> means it worked, with a caveat worth knowing. <b>Success</b> confirms an action just finished. <b>Info</b> is context the user did not ask for and need not act on. <b>Neutral</b> is a quiet system note.</p>
+    <p><b class="k">Writing</b>Title states the condition; body states the impact and the next step. Warnings suggest ("Consider", "Set"); errors command ("Enter", "Upload") and never blame the user.</p>
+    <p><b class="k">Placement</b>At the top of the region the message concerns — not floating over the page. One alert at a time; the most severe wins.</p>
+  </div>
+</body>
+</html>

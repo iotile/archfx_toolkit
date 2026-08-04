@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchFX Design System</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);color:var(--fg-default);background:var(--neutral-50)}
+a{color:var(--brand-600)}a:hover{color:var(--brand-700)}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--border-default)}
+.top__in{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:14px}
+.top img{height:22px;width:auto;display:block}
+.top h1{margin:0;font-size:16px;font-weight:700;white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:18px}
+.top nav a{font-size:13px;text-decoration:none;color:var(--fg-muted)}
+.top nav a:hover{color:var(--brand-600)}
+main{max-width:1180px;margin:0 auto;padding:28px 28px 72px}
+.intro{background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-lg);padding:20px 22px;margin-bottom:32px}
+.intro p{margin:0 0 8px;font-size:14px;line-height:1.55;color:var(--fg-muted);max-width:78ch}
+.intro p:last-child{margin-bottom:0}
+section{margin-bottom:40px}
+section h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-subtle);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--divider)}
+.grid{display:grid;grid-template-columns:1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden}
+.card header{padding:14px 18px;border-bottom:1px solid var(--divider);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card h3{margin:0;font-size:15px;font-weight:600}
+.card header p{margin:0;font-size:12.5px;color:var(--fg-muted)}
+.card .src{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--fg-subtle);text-decoration:none;white-space:nowrap}
+.card .src:hover{color:var(--brand-600)}
+.card iframe{display:block;width:100%;border:0;overflow:hidden}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 60px;font-size:12.5px;color:var(--fg-subtle)}
+</style>
+</head>
+<body>
+<div class="top"><div class="top__in">
+<img src="assets/arch-systems-lockup.png" alt="Arch Systems">
+<h1>Design System</h1>
+<nav><a href="#brand">Brand</a><a href="#colors">Colors</a><a href="#type">Type</a><a href="#spacing">Spacing</a><a href="#components">Components</a></nav>
+</div></div>
+<main>
+<div class="intro">
+<p>Every card in the ArchFX design system, rendered from its source file. This is a <b>simplified system for AI-generated custom apps, prototypes and mockups</b> — not a reference for production ArchFX code.</p>
+<p>Start with <a href="README.md">README.md</a> for how to use it with an AI tool, <a href="DESIGN.md">DESIGN.md</a> for the full rules, and <a href="templates/">templates/</a> for a starting point you can copy.</p>
+</div>
+<section id="brand"><h2>Brand</h2><div class="grid"><article class="card">
+<header><h3>Logo lockup</h3><p>A mark, sparkle and official ARCH lockups</p><a class="src" href="preview/brand-1-logo.html" target="_blank" rel="noopener">preview/brand-1-logo.html</a></header>
+<iframe src="preview/brand-1-logo.html" title="Logo lockup" loading="lazy" style="height:392px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Iconography</h3><p>Font Awesome 6 Solid + Arch tool glyphs</p><a class="src" href="preview/brand-2-icons.html" target="_blank" rel="noopener">preview/brand-2-icons.html</a></header>
+<iframe src="preview/brand-2-icons.html" title="Iconography" loading="lazy" style="height:310px" scrolling="no"></iframe>
+</article></div></section>
+<section id="colors"><h2>Colors</h2><div class="grid"><article class="card">
+<header><h3>Brand</h3><p>50–950 · default 500 = #026FB5</p><a class="src" href="preview/colors-1-brand.html" target="_blank" rel="noopener">preview/colors-1-brand.html</a></header>
+<iframe src="preview/colors-1-brand.html" title="Brand" loading="lazy" style="height:190px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Brand Vivid</h3><p>50–950 · default 500 = #008DE7 · not semantic</p><a class="src" href="preview/colors-2-brand-vivid.html" target="_blank" rel="noopener">preview/colors-2-brand-vivid.html</a></header>
+<iframe src="preview/colors-2-brand-vivid.html" title="Brand Vivid" loading="lazy" style="height:190px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Slate</h3><p>The primary neutral gray — 11 steps, 50–950</p><a class="src" href="preview/colors-3-slate.html" target="_blank" rel="noopener">preview/colors-3-slate.html</a></header>
+<iframe src="preview/colors-3-slate.html" title="Slate" loading="lazy" style="height:248px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Semantic — Green</h3><p>Success · 50–950 · bg 50 · border 200 · text 700</p><a class="src" href="preview/colors-4-semantic-green.html" target="_blank" rel="noopener">preview/colors-4-semantic-green.html</a></header>
+<iframe src="preview/colors-4-semantic-green.html" title="Semantic — Green" loading="lazy" style="height:233px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Semantic — Gold</h3><p>Warning · 50–950 · bg 100 · border 300 · text 900</p><a class="src" href="preview/colors-5-semantic-gold.html" target="_blank" rel="noopener">preview/colors-5-semantic-gold.html</a></header>
+<iframe src="preview/colors-5-semantic-gold.html" title="Semantic — Gold" loading="lazy" style="height:233px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Semantic — Red</h3><p>Error / destructive · 50–950 · bg 50 · border 200 · text 700</p><a class="src" href="preview/colors-6-semantic-red.html" target="_blank" rel="noopener">preview/colors-6-semantic-red.html</a></header>
+<iframe src="preview/colors-6-semantic-red.html" title="Semantic — Red" loading="lazy" style="height:233px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Semantic usage rules</h3><p>When Green, Gold and Red may and may not be used</p><a class="src" href="preview/colors-7-semantic-rules.html" target="_blank" rel="noopener">preview/colors-7-semantic-rules.html</a></header>
+<iframe src="preview/colors-7-semantic-rules.html" title="Semantic usage rules" loading="lazy" style="height:373px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Semantic status colors</h3><p>Success, warning, error and info</p><a class="src" href="preview/colors-8-semantic-status.html" target="_blank" rel="noopener">preview/colors-8-semantic-status.html</a></header>
+<iframe src="preview/colors-8-semantic-status.html" title="Semantic status colors" loading="lazy" style="height:313px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Non-semantic colors</h3><p>17 categorical families for tags &amp; data-viz</p><a class="src" href="preview/colors-9-nonsemantic.html" target="_blank" rel="noopener">preview/colors-9-nonsemantic.html</a></header>
+<iframe src="preview/colors-9-nonsemantic.html" title="Non-semantic colors" loading="lazy" style="height:387px" scrolling="no"></iframe>
+</article></div></section>
+<section id="type"><h2>Type</h2><div class="grid"><article class="card">
+<header><h3>Typeface — Lato</h3><p>Primary UI typeface, seven weights</p><a class="src" href="preview/type-1-typeface.html" target="_blank" rel="noopener">preview/type-1-typeface.html</a></header>
+<iframe src="preview/type-1-typeface.html" title="Typeface — Lato" loading="lazy" style="height:279px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Typeface — DM Mono</h3><p>Metrics and tabular figures only</p><a class="src" href="preview/type-2-mono.html" target="_blank" rel="noopener">preview/type-2-mono.html</a></header>
+<iframe src="preview/type-2-mono.html" title="Typeface — DM Mono" loading="lazy" style="height:378px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Heading scale</h3><p>H1–H6 in Lato Medium and SemiBold</p><a class="src" href="preview/type-3-headings.html" target="_blank" rel="noopener">preview/type-3-headings.html</a></header>
+<iframe src="preview/type-3-headings.html" title="Heading scale" loading="lazy" style="height:578px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Body and captions</h3><p>Body 16, small 14, caption 12, mini caps</p><a class="src" href="preview/type-4-body.html" target="_blank" rel="noopener">preview/type-4-body.html</a></header>
+<iframe src="preview/type-4-body.html" title="Body and captions" loading="lazy" style="height:350px" scrolling="no"></iframe>
+</article></div></section>
+<section id="spacing"><h2>Spacing</h2><div class="grid"><article class="card">
+<header><h3>Elevation</h3><p>Soft, low-contrast shadows; borders preferred</p><a class="src" href="preview/spacing-elevation.html" target="_blank" rel="noopener">preview/spacing-elevation.html</a></header>
+<iframe src="preview/spacing-elevation.html" title="Elevation" loading="lazy" style="height:321px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Corner radius</h3><p>Steps from 2 to 16px, plus pill</p><a class="src" href="preview/spacing-radius.html" target="_blank" rel="noopener">preview/spacing-radius.html</a></header>
+<iframe src="preview/spacing-radius.html" title="Corner radius" loading="lazy" style="height:315px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Spacing scale</h3><p>Named steps from 4 to 80px</p><a class="src" href="preview/spacing-scale.html" target="_blank" rel="noopener">preview/spacing-scale.html</a></header>
+<iframe src="preview/spacing-scale.html" title="Spacing scale" loading="lazy" style="height:328px" scrolling="no"></iframe>
+</article></div></section>
+<section id="components"><h2>Components</h2><div class="grid"><article class="card">
+<header><h3>Alert</h3><p>Success, warning, error, info and neutral</p><a class="src" href="components/01-alerts.html" target="_blank" rel="noopener">components/01-alerts.html</a></header>
+<iframe src="components/01-alerts.html" title="Alert" loading="lazy" style="height:675px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Badge</h3><p>afx-badge — always UPPERCASE; semantic tones + categorical families</p><a class="src" href="components/02-Badge/badge.html" target="_blank" rel="noopener">components/02-Badge/badge.html</a></header>
+<iframe src="components/02-Badge/badge.html" title="Badge" loading="lazy" style="height:385px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Button — anatomy</h3><p>Class recipe, two sizes, icon rules</p><a class="src" href="components/03a-button-anatomy.html" target="_blank" rel="noopener">components/03a-button-anatomy.html</a></header>
+<iframe src="components/03a-button-anatomy.html" title="Button — anatomy" loading="lazy" style="height:363px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Button — appearance</h3><p>Appearance × variant matrix and when to use each</p><a class="src" href="components/03b-button-appearance.html" target="_blank" rel="noopener">components/03b-button-appearance.html</a></header>
+<iframe src="components/03b-button-appearance.html" title="Button — appearance" loading="lazy" style="height:369px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Button — states</h3><p>Default · hover · active · disabled</p><a class="src" href="components/03c-button-states.html" target="_blank" rel="noopener">components/03c-button-states.html</a></header>
+<iframe src="components/03c-button-states.html" title="Button — states" loading="lazy" style="height:280px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Selection controls</h3><p>Checkbox, radio and toggle</p><a class="src" href="components/06-selection.html" target="_blank" rel="noopener">components/06-selection.html</a></header>
+<iframe src="components/06-selection.html" title="Selection controls" loading="lazy" style="height:336px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Metric widget</h3><p>OEE, UPH and yield with a status bar</p><a class="src" href="components/07-metric-widgets.html" target="_blank" rel="noopener">components/07-metric-widgets.html</a></header>
+<iframe src="components/07-metric-widgets.html" title="Metric widget" loading="lazy" style="height:320px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Sidebar nav</h3><p>Grouped links with an active state</p><a class="src" href="components/08-sidebar-nav.html" target="_blank" rel="noopener">components/08-sidebar-nav.html</a></header>
+<iframe src="components/08-sidebar-nav.html" title="Sidebar nav" loading="lazy" style="height:386px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Tab</h3><p>Primary segmented and secondary underline</p><a class="src" href="components/10-tabs.html" target="_blank" rel="noopener">components/10-tabs.html</a></header>
+<iframe src="components/10-tabs.html" title="Tab" loading="lazy" style="height:372px" scrolling="no"></iframe>
+</article>
+<article class="card">
+<header><h3>Text input</h3><p>Default, focus and error</p><a class="src" href="components/11-text-inputs.html" target="_blank" rel="noopener">components/11-text-inputs.html</a></header>
+<iframe src="components/11-text-inputs.html" title="Text input" loading="lazy" style="height:325px" scrolling="no"></iframe>
+</article></div></section>
+</main>
+<footer>Arch Systems · ArchFX design system · cards render live from <code>components/</code> and <code>preview/</code>.</footer>
+</body>
+</html>

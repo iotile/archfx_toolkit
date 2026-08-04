@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Button — states" subtitle="Default · hover · active · disabled" viewport="700x280" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../preview/card.css">
+<style>
+  .lbl { font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; white-space:nowrap; }
+  .matrix { display:grid; grid-template-columns:auto auto auto auto; gap:9px 12px; align-items:center; justify-content:start; }
+  .matrix .h { font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+  .matrix .rh { font-size:11px; color:var(--fg-muted); font-weight:600; }
+  .matrix .afx-btn { justify-self:start; }
+  .sec { margin-bottom:18px; }
+  .sizes { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .sizes .acap { font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); }
+  .use { font-size:11px; color:var(--fg-muted); line-height:1.5; margin-top:4px; padding-top:14px; border-top:1px solid var(--divider); display:grid; gap:5px; }
+  .use p { margin:0; }
+  .use b.k { display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--fg-subtle); }
+  .is-hover.afx-v-brand.afx-btn--accent { background:var(--brand-600); border-color:var(--brand-600); }
+  .is-active.afx-v-brand.afx-btn--accent { background:var(--brand-700); border-color:var(--brand-700); }
+  .is-hover.afx-v-brand.afx-btn--outlined { background:var(--brand-50); }
+  .is-active.afx-v-brand.afx-btn--outlined { background:var(--brand-100); }
+</style>
+</head>
+<body>
+  <div class="sec">
+    <p class="lbl">DEFAULT / HOVER / ACTIVE / DISABLED</p>
+    <div class="matrix" style="grid-template-columns:auto auto auto auto auto">
+      <span class="h"></span><span class="h">Default</span><span class="h">Hover</span><span class="h">Active</span><span class="h">Disabled</span>
+
+      <span class="rh">Accent</span>
+      <button class="afx-btn afx-v-brand afx-btn--accent">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--accent is-hover">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--accent is-active">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--accent" disabled>Button</button>
+
+      <span class="rh">Outlined</span>
+      <button class="afx-btn afx-v-brand afx-btn--outlined">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--outlined is-hover">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--outlined is-active">Button</button>
+      <button class="afx-btn afx-v-brand afx-btn--outlined" disabled>Button</button>
+    </div>
+  </div>
+
+  <div class="use">
+    <p><b class="k">Ramp</b>Hover and active step down the brand ramp — 500 → 600 → 700 for accent; outlined and plain pick up a 50 → 100 tint. Disabled is 50% opacity with <code>not-allowed</code>.</p>
+  </div>
+</body>
+</html>

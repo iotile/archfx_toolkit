@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Colors" name="Brand" subtitle="50–950 · default 500 = #026FB5" viewport="700x190" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+  .ramp { display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-default); }
+  .sw { height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; gap: 1px; }
+  .sw .st { font-size: 10px; font-family: var(--font-mono); white-space: nowrap; }
+  .sw .hx { font-size: 9.5px; font-family: var(--font-mono); white-space: nowrap; }
+  .meta { display: flex; justify-content: space-between; margin-top: 10px; align-items: baseline; gap: 16px; }
+  .meta .name { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .meta .hex { font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+  .tok { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-subtle); margin-top: 8px; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="ramp">
+    <div class="sw" style="background:var(--brand-50);color:#1d2124"><span class="st">50</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-100);color:#1d2124"><span class="st">100</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-200);color:#1d2124"><span class="st">200</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-300);color:#1d2124"><span class="st">300</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-400);color:#fff"><span class="st">400</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-500);color:#fff"><span class="st">500</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-600);color:#fff"><span class="st">600</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-700);color:#fff"><span class="st">700</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-800);color:#fff"><span class="st">800</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-900);color:#fff"><span class="st">900</span><span class="hx"></span></div>
+    <div class="sw" style="background:var(--brand-950);color:#fff"><span class="st">950</span><span class="hx"></span></div>
+  </div>
+  <div class="meta">
+    <span class="name">Brand</span>
+    <span class="hex">default&nbsp;·&nbsp;500&nbsp;=&nbsp;#026FB5</span>
+  </div>
+  <div class="tok">Tokens: var(--brand-&lt;step&gt;)</div>
+<script>
+function __hex(c){var m=c.match(/\d+/g);return '#'+m.slice(0,3).map(function(n){return (+n).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+document.querySelectorAll('.sw').forEach(function(sw){var h=sw.querySelector('.hx');if(h)h.textContent=__hex(getComputedStyle(sw).backgroundColor)});
+</script>
+</body>
+</html>

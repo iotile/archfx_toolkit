@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Tab" subtitle="Primary segmented and secondary underline" viewport="700x372" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../preview/card.css">
+<style>
+  .lbl { font-size:10px; color:var(--fg-subtle); font-family:var(--font-mono); margin:0 0 8px; white-space: nowrap;  }
+  .sec { margin-bottom:20px; }
+  .sec + .sec { margin-top:36px; }
+  /* Primary (boxed) tabs — one segmented container, shared edges, top accent stripe on active */
+  .ptabs { display:inline-flex; border:1px solid var(--border-default); border-radius:var(--radius-lg); overflow:hidden; background:#fff; }
+  .ptab { cursor:pointer; border-right:1px solid var(--border-default); user-select:none; }
+  .ptab:last-child { border-right:none; }
+  .ptab .stripe { height:6px; background:transparent; }
+  .ptab .txt { padding:8px 24px; font-family:var(--font-sans); font-weight:700; font-size:16px; color:var(--fg-muted); white-space:nowrap; }
+  .ptab--active { background:var(--neutral-50); }
+  .ptab--active .stripe { background:var(--neutral-800); }
+  .ptab--active .txt { color:var(--fg-default); }
+</style>
+</head>
+<body>
+  <div class="sec">
+    <p class="lbl">PRIMARY — segmented (grouped in one container)</p>
+    <div class="ptabs">
+      <div class="ptab ptab--active"><div class="stripe"></div><div class="txt">Link 1</div></div>
+      <div class="ptab"><div class="stripe"></div><div class="txt">Link 2</div></div>
+      <div class="ptab"><div class="stripe"></div><div class="txt">Link 3</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <p class="lbl">SECONDARY — underline</p>
+    <div class="afx-tabs">
+      <button class="afx-tab afx-tab--active">Link 1</button>
+      <button class="afx-tab">Link 2</button>
+      <button class="afx-tab">Link 3</button>
+      <button class="afx-tab">Link 4</button>
+    </div>
+  </div>
+  <script>
+document.querySelectorAll('.ptabs').forEach(function(g){g.addEventListener('click',function(e){var t=e.target.closest('.ptab');if(!t||!g.contains(t))return;g.querySelectorAll('.ptab').forEach(function(x){x.classList.toggle('ptab--active',x===t)})})});
+document.querySelectorAll('.afx-tabs').forEach(function(g){g.addEventListener('click',function(e){var t=e.target.closest('.afx-tab');if(!t||!g.contains(t))return;g.querySelectorAll('.afx-tab').forEach(function(x){x.classList.toggle('afx-tab--active',x===t)})})});
+</script>
+  <div class="use">
+    <p><b class="k">Primary vs secondary</b><b>Primary</b> is a segmented container with hairline dividers — use it for the main view switch on a page. <b>Secondary</b> is an underline row — use it for sections within a view already framed by primary tabs. Never two primary rows on one page.</p>
+    <p><b class="k">Behavior</b>Tabs switch views; they never submit or navigate away. Labels are sentence case, one or two words, and the set stays stable — disable a tab rather than hiding it. Try clicking the examples above.</p>
+  </div>
+</body>
+</html>

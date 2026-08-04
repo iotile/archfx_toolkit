@@ -1,0 +1,25 @@
+/* Shared frame for Design System preview cards.
+   Each card links: fonts.css, ../colors_and_type.css, then this file. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-sans);
+  color: var(--fg-default);
+  background: #ffffff;
+  padding: 20px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; }
+.muted { color: var(--fg-muted); }
+.subtle { color: var(--fg-subtle); }
+.mono { font-family: var(--font-mono); }
+.token { font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); }
+.label { font-size: 11px; color: var(--fg-subtle); letter-spacing: 0.01em; }
+
+/* Usage block — the standard "when do I use this" note at the foot of a card.
+   Markup: <div class="use"><p><b class="k">Label</b>Sentence…</p>…</div> */
+.use { font-size: 11px; color: var(--fg-muted); line-height: 1.5; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--divider); display: grid; gap: 5px; }
+.use p { margin: 0; }
+.use b.k { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-subtle); }
+.use code { font-family: var(--font-mono); font-size: 11px; }

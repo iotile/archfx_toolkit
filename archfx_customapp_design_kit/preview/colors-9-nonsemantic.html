@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Colors" name="Non-semantic colors" subtitle="17 categorical families for tags & data-viz" viewport="700x387" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="card.css">
+<style>
+  .grid { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+  .sw { border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border-default); }
+  .sw .tint { height:38px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; }
+  .sw .bar { height:10px; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="sw"><div class="tint" style="background:var(--brick-100);color:var(--brick-700)">Brick</div><div class="bar" style="background:var(--brick-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--orange-100);color:var(--orange-700)">Orange</div><div class="bar" style="background:var(--orange-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--amber-100);color:var(--amber-700)">Amber</div><div class="bar" style="background:var(--amber-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--yellow-100);color:var(--yellow-700)">Yellow</div><div class="bar" style="background:var(--yellow-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--moss-100);color:var(--moss-700)">Moss</div><div class="bar" style="background:var(--moss-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--teal-100);color:var(--teal-700)">Teal</div><div class="bar" style="background:var(--teal-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--aqua-100);color:var(--aqua-700)">Aqua</div><div class="bar" style="background:var(--aqua-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--powderblue-100);color:var(--powderblue-700)">Powderblue</div><div class="bar" style="background:var(--powderblue-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--violet-100);color:var(--violet-700)">Violet</div><div class="bar" style="background:var(--violet-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--seaweed-100);color:var(--seaweed-700)">Seaweed</div><div class="bar" style="background:var(--seaweed-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--lavender-100);color:var(--lavender-700)">Lavender</div><div class="bar" style="background:var(--lavender-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--magenta-100);color:var(--magenta-700)">Magenta</div><div class="bar" style="background:var(--magenta-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--blush-100);color:var(--blush-700)">Blush</div><div class="bar" style="background:var(--blush-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--sand-100);color:var(--sand-700)">Sand</div><div class="bar" style="background:var(--sand-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--steelblue-100);color:var(--steelblue-700)">SteelBlue</div><div class="bar" style="background:var(--steelblue-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--blue-100);color:var(--blue-700)">Blue</div><div class="bar" style="background:var(--blue-700)"></div></div>
+    <div class="sw"><div class="tint" style="background:var(--smoke-100);color:var(--smoke-700)">Smoke</div><div class="bar" style="background:var(--smoke-700)"></div></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Shown above</b>Each family as its step&nbsp;100 tint with a step&nbsp;700 shade bar, read live from the tokens. Labels are sentence case — these are specimens, not badges.</p>
+    <p><b class="k">Badge recipe</b>bg = step&nbsp;100 · text = step&nbsp;700 · border = bg.</p>
+    <p><b class="k">Coverage</b>All 23 families are tokenized in <code>colors_and_type.css</code>, each running 50–950.</p>
+  </div>
+</body>
+</html>

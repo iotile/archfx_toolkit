@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Sidebar nav" subtitle="Grouped links with an active state" viewport="700x386" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../preview/card.css">
+<style>
+  .nav { width: 240px; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 8px; background:#fff; }
+  .link { display:flex; align-items:center; gap:10px; height:36px; padding:6px 8px; border-radius: var(--radius-sm); font-size:16px; color: var(--neutral-800); }
+  .link i { width:24px; text-align:center; color: var(--neutral-600); }
+  .link--active { background: var(--brand-50); }
+  .link--active i, .link--active span { color: var(--brand-700); }
+  .link .chev { margin-left:auto; color: var(--fg-subtle); font-size:12px; }
+  .mini { font-family: var(--font-sans); font-weight:700; font-size:11px; text-transform:uppercase; color: var(--fg-subtle); padding: 8px 8px 4px; letter-spacing:.02em; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="mini">Analytics</div>
+    <div class="link"><i class="fa-solid fa-chart-line"></i><span>KPI Sets</span></div>
+    <div class="link link--active"><i class="fa-solid fa-lightbulb"></i><span>Process Insights</span><i class="fa-solid fa-chevron-down chev"></i></div>
+    <div class="mini">Shop Floor</div>
+    <div class="link"><i class="fa-solid fa-bolt"></i><span>React</span></div>
+  </div>
+  <div class="use">
+    <p><b class="k">Structure</b>Group links under a short <code>.afx-mini</code> heading in caps. Groups are product areas, not page types. Keep each group to roughly three to seven links.</p>
+    <p><b class="k">Active state</b>Exactly one link is active: brand-50 background, brand-700 icon and label, semibold. Hover is neutral-50. Collapsed, the sidebar shows icons only — every link needs one.</p>
+  </div>
+</body>
+</html>
