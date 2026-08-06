@@ -39,7 +39,7 @@ claude
 ```
 
 Then...
-1. Tell your AI tool (Claude or other) to read `README.md`, then `DESIGN.md`
+1. Tell your AI tool (Claude or other) to read `README.md` (this file), then `SKILL.md`
 2. Confirm that Claude understands what to do and stop if anything it says seems incorrect.
 
 Then ask for what you need, in plain language. For example:
@@ -48,16 +48,16 @@ Then ask for what you need, in plain language. For example:
 
 ### With Cursor, ChatGPT, Copilot or another tool
 
-Follow the same steps from the section above. You may need to help guide some tools in finding the `README.md` and `DESIGN.md` files.
+Follow the same steps from the section above. You may need to help guide some tools in finding the `README.md` and `SKILL.md` files. Always confirm with your AI tool that they have found the right file.
 
-For example, Copilot auto-loads `.github/copilot-instructions.md` — copy (or symlink) `DESIGN.md` there to have it applied to every completion. Always tell Copilot to look at `README.md` and `DESIGN.md`.
+For example, Copilot auto-loads `.github/copilot-instructions.md` — so you may need to copy `DESIGN.md` there to have it applied to every completion. Always tell Copilot to look at `README.md` and `DESIGN.md` first.
 
 ### What to tell the AI, every time
 
 - **Start from a template** in `templates/` rather than a blank page. This will help you build a custom app.
 - **Link `styles.css`** — it imports fonts, tokens and components in the right order.
 - **Only tokens** — `var(--brand-500)`, `var(--space-md)`, `.afx-h2`, `.afx-btn`. No raw hex, no other fonts.
-- **Icons** come from Font Awesome 6 Solid; the mark is `assets/arch-logo.svg`.
+- **Icons** come from Font Awesome 6 Solid; the logo mark is `assets/arch-logo.svg`.
 - **Semantic colors are for status only** — green, gold and red never decorate.
 
 ### By hand
