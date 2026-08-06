@@ -24,19 +24,23 @@ A reusable design system for **ArchFX custom apps** by **Arch Systems** ([archsy
 
 ### Want to preview the components first?
 
-On this GitHub page, click the green **Code** button near the top, then **Download ZIP**. Unzip it, then open `ArchFX Design System.html` on your computer — double-click it to open in your browser (or drag it into an open browser window). It's a single self-contained snapshot of every color, type, spacing and component card in this system, so you can get a feel for what's available before asking an AI tool to build anything.
+You can see a preview of the components if you open the `ArchFX Design System.html` on your computer.
 
-*(Clicking the file from GitHub's file browser just shows the raw source — download it first.)*
+It's a single self-contained snapshot of every color, type, spacing and component card in this system, so you can get a feel for what's available before asking an AI tool to build anything.
+
+*(Clicking the file here, from GitHub's file browser, will not work -- it just shows the raw source — you must download it first.)*
 
 ### With Claude Code and most AI code tools
 
-First, clone or download the repo to your local computer. In terminal, this is how you clone a directory, navigate to it, and start Claude. (You may need to change the "cd" line to refer to your computer paths.
+First, clone or download the repo to your local computer. In Terminal, this is how you clone a directory, navigate to it, and start Claude. (You may need to change the "cd" line to refer to your computer paths.
 
 ```bash
 git clone https://github.com/<org>/archfx_customapp_design_kit.git
 cd archfx_customapp_design_kit
 claude
 ```
+
+If you do not want to use Git Clone, you can download a Zip file instead. On this GitHub page, click the green **Code** button near the top, then **Download ZIP**. After that, open the file in your code editor.
 
 Then...
 1. Tell your AI tool (Claude or other) to read `README.md` (this file), then `SKILL.md`
