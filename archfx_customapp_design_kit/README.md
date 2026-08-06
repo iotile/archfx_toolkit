@@ -22,15 +22,15 @@ A reusable design system for **ArchFX custom apps** by **Arch Systems** ([archsy
 
 **This system is built to be handed to an AI coding tool.** You point the tool at this repository, tell it what you want, and it produces on-brand HTML using the tokens, classes and templates here.
 
-### Preview the components first
+### Want to preview the components first?
 
 On this GitHub page, click the green **Code** button near the top, then **Download ZIP**. Unzip it, then open `ArchFX Design System.html` on your computer — double-click it to open in your browser (or drag it into an open browser window). It's a single self-contained snapshot of every color, type, spacing and component card in this system, so you can get a feel for what's available before asking an AI tool to build anything.
 
 *(Clicking the file from GitHub's file browser just shows the raw source — download it first.)*
 
-### With Claude Code (recommended)
+### With Claude Code and most AI code tools
 
-Claude Code reads `SKILL.md` automatically, which points it at everything else.
+First, clone or download the repo to your local computer. In terminal, this is how you clone a directory, navigate to it, and start Claude. (You may need to change the "cd" line to refer to your computer paths.
 
 ```bash
 git clone https://github.com/<org>/archfx_customapp_design_kit.git
@@ -38,30 +38,23 @@ cd archfx_customapp_design_kit
 claude
 ```
 
-Then ask for what you need, in plain language:
+Then...
+1. Tell your AI tool (Claude or other) to read `README.md`, then `DESIGN.md`
+2. Confirm that Claude understands what to do and stop if anything it says seems incorrect.
 
-> Use this design system to build a custom app that shows scrap rate by line for the last 7 days. Start from the Custom App Template.
+Then ask for what you need, in plain language. For example:
 
-Useful prompts: 
+> Task: Use this design system to build a custom app that me a list of usernames and their email addresses. Start from the Custom App Template.
 
-- *"Check my page against the rules in DESIGN.md"* 
-- *"Swap the status badges for the non-semantic families — these are categories, not statuses"* 
+### With Cursor, ChatGPT, Copilot or another tool
 
-### With GitHub Copilot
+Follow the same steps from the section above. You may need to help guide some tools in finding the `README.md` and `DESIGN.md` files.
 
-Copilot auto-loads `.github/copilot-instructions.md` — copy (or symlink) `DESIGN.md` there to have it applied to every completion. Also give Copilot the source files it grounds against: `colors_and_type.css`, `components.css`, `fonts.css` and the `.d.ts` files. Point it at those **sources**, never at the generated `_ds_bundle.js` / `_ds_manifest.json`.
-
-### With Cursor, ChatGPT or another tool
-
-Same idea, no skill support — give the tool the files up front:
-
-1. Open (or paste in) `SKILL.md`, then `DESIGN.md`.
-2. Tell it: *"Follow this design system. Use only the tokens in `colors_and_type.css` and the `.afx-*` classes in `components.css`. Never invent a color or a font."*
-3. Ask for the screen you want, naming a template to start from.
+For example, Copilot auto-loads `.github/copilot-instructions.md` — copy (or symlink) `DESIGN.md` there to have it applied to every completion. Always tell Copilot to look at `README.md` and `DESIGN.md`.
 
 ### What to tell the AI, every time
 
-- **Start from a template** in `templates/` rather than a blank page.
+- **Start from a template** in `templates/` rather than a blank page. This will help you build a custom app.
 - **Link `styles.css`** — it imports fonts, tokens and components in the right order.
 - **Only tokens** — `var(--brand-500)`, `var(--space-md)`, `.afx-h2`, `.afx-btn`. No raw hex, no other fonts.
 - **Icons** come from Font Awesome 6 Solid; the mark is `assets/arch-logo.svg`.
@@ -96,7 +89,7 @@ Root files:
 Templates:
 
 - **Custom App Template** (`templates/custom-app/`) — the shell for a customer-built custom app: the white Arch host bar, content-area variants, empty and loading states, alerts and status badges. Structure only, no scripting.
-- **Web App Template** (`templates/webapp-archfx-only/`) — the ArchFX web application itself: sidebar nav (expand/collapse), top bar, KPI Sets dashboard (filters, metric widgets, lines table), Process Insights, React actions, Settings. See its own README.
+- **Web App Template** (`templates/webapp-archfx-only/`) — the ArchFX web application itself: sidebar nav (expand/collapse), top bar, KPI Sets dashboard (filters, metric widgets, lines table), Process Insights, React actions, Settings. Do not use this for Custom Apps. It is here only for reference.
 
 ---
 
