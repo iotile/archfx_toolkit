@@ -1,40 +1,6 @@
 /* ArchFX web fonts.
-   Lato (primary UI) is SELF-HOSTED from /fonts (user-provided .ttf).
-   DM Mono (metrics / tabular figures) stays on the Google Fonts CDN
-   — no local files were provided for it and CDN delivery is fine.
-
-   Full Lato weight set is now self-hosted: Thin(100), Light(300),
-   Regular(400), Medium(500), SemiBold(600), Bold(700), Black(900),
-   each with matching italics. */
+   Lato (primary UI) is self-hosted from /fonts; its @font-face set now lives
+   in tokens.css (listed in tokens.json type.fonts).
+   DM Mono (metrics / tabular figures) stays on the Google Fonts CDN. */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap');
-
-/* ---- Lato (self-hosted) ---- */
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 100;
-  src: url("fonts/Lato-Thin.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: italic; font-weight: 100;
-  src: url("fonts/Lato-ThinItalic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 300;
-  src: url("fonts/Lato-Light.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: italic; font-weight: 300;
-  src: url("fonts/Lato-LightItalic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 400;
-  src: url("fonts/Lato-Regular.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: italic; font-weight: 400;
-  src: url("fonts/Lato-Italic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 500;
-  src: url("fonts/Lato-Medium.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: italic; font-weight: 500;
-  src: url("fonts/Lato-MediumItalic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 600;
-  src: url("fonts/Lato-SemiBold.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: italic; font-weight: 600;
-  src: url("fonts/Lato-SemiBoldItalic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 700;
-  src: url("fonts/Lato-Bold.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: italic; font-weight: 700;
-  src: url("fonts/Lato-BoldItalic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 900;
-  src: url("fonts/Lato-Black.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Lato"; font-style: italic; font-weight: 900;
-  src: url("fonts/Lato-BlackItalic.ttf") format("truetype"); font-display: swap; }
