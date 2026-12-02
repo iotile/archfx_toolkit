@@ -1,0 +1,62 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Other": {
+      "files": {},
+      "name": "Other",
+      "order": []
+    },
+    "icons": {
+      "files": {},
+      "name": "icons",
+      "order": []
+    },
+    "notes": {
+      "files": {},
+      "name": "notes",
+      "order": []
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-10-01T13:45:10.418Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/DESIGN.md",
+      "project/preview/colors-4-semantic-green.prompt.md",
+      "project/preview/colors-5-semantic-gold.prompt.md",
+      "project/preview/colors-6-semantic-red.prompt.md",
+      "project/preview/colors-7-semantic-rules.prompt.md",
+      "project/preview/colors-9-nonsemantic.prompt.md",
+      "project/templates/webapp-archfx-only/README.md"
+    ]
+  },
+  "groups": [
+    "Other",
+    "icons",
+    "notes"
+  ],
+  "layout": "files",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "namespace": "Test20260602_dc5014",
+  "sections": {},
+  "title": "🟡 ArchFX Design System (Annette Test)",
+  "lastChange": {
+    "by": "Annette",
+    "at": "2026-12-02T18:20:00Z",
+    "via": "Claude (chat)",
+    "note": "Buttons and inputs to 4px radius; input text to 16px, matching legacy-elements and afx-elements"
+  }
+}

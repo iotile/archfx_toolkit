@@ -1,20 +1,16 @@
 # ArchFX Custom App Design Kit (EXTERNAL)
 
-A reusable design system for **ArchFX custom apps** by **Arch Systems** ([archsys.io](https://archsys.io)). It captures the brand's colors, typography, spacing, components, and an interactive UI kit so design agents can produce on-brand interfaces and assets.
+A reusable design system for **ArchFX Custom Apps** by **Arch Systems** ([archsys.io](https://archsys.io)). It captures the brand's colors, typography, spacing, components, and an interactive UI kit so design agents can produce on-brand interfaces and assets.
 
-> [!IMPORTANT]
-> This is a deliberately simplified version of the ArchFX design system, built so that **customers and internal teams can generate custom apps, prototypes and mockups using AI tools** (Claude, Copilot, and similar). It is flat, plain CSS with no build step, so an AI tool can read and reason about it reliably.
->
-> **✅ Use it for:**
->
-> - Custom apps
-> - Prototypes and mockups
->
-> **🚫 Never use it for:**
->
-> - Production code in the real ArchFX webapp
->
-> The HTML/CSS/JS components here are NOT a match for the ones used in ArchFX production. Do not copy from this system into the production webapp, and do not treat it as a reference for how production is built.
+## Use for Custom Apps only — not for production code
+
+This is a deliberately simplified version of the ArchFX design system, built so that **customers and internal teams can generate Custom Apps, and prototypes and mockups of them, using AI tools** (Claude, Copilot, and similar). It is flat, plain CSS with no build step, so an AI tool can read and reason about it reliably.
+
+| ✅ Use it for | 🚫 Never use it for |
+| --- | --- |
+| Custom Apps, including prototypes and mockups of them | Production code in the real ArchFX webapp |
+
+The HTML/CSS/JS components here are NOT a match for the ones used in ArchFX production. Do not copy from this system into the production webapp, and do not treat it as a reference for how production is built.
 
 ---
 
@@ -66,7 +62,7 @@ For example, Copilot auto-loads `.github/copilot-instructions.md` — so you may
 
 ### By hand
 
-If you are writing the markup yourself: link `styles.css`, build with the tokens and `.afx-*` classes, and copy a folder out of `templates/` as your starting point. Open `index.html` to browse every card in one page.
+If you are writing the markup yourself: link `styles.css`, build with the tokens and `.afx-*` classes, and copy a folder out of `templates/` as your starting point. Open `_standalone-index.html` to browse every card in one page.
 
 ## Index / manifest
 
@@ -74,11 +70,11 @@ Root files:
 
 | File | What |
 | --- | --- |
-| `index.html` | Browsable HTML index — every card rendered on one page. Open it in a browser. |
+| `_standalone-index.html` | Browsable HTML index — every card rendered on one page. Open it in a browser. |
 | `ArchFX Design System.html` | Self-contained offline snapshot of every card — open directly in a browser, no repo setup needed. Handy for a quick look before you start working. |
 | `README.md` | This document. |
-| `colors_and_type.css` | All design tokens — color ramps, semantic colors, type scale, spacing, radius, elevation — as CSS variables, plus `.afx-*` type classes. |
-| `components.css` | Reusable component styles: buttons, inputs, badges, alerts, tabs, toggle, checkbox/radio, card. |
+| `tokens.css` | All design tokens — color ramps, semantic colors, type scale, spacing, radius, elevation — as CSS variables, plus `.afx-*` type classes. |
+| `components/bundle.css` | Reusable component styles: buttons, inputs, badges, alerts, tabs, toggle, checkbox/radio, card. |
 | `styles.css` | Single entry stylesheet — `@import`s fonts, tokens and components in the correct order. |
 | `fonts.css` | Self-hosted Lato `@font-face` set + DM Mono from Google Fonts. |
 | `fonts/` | Lato `.ttf` files (7 weights + italics) and `OFL.txt`, the SIL Open Font License they ship under. |
@@ -100,7 +96,7 @@ Templates:
 ## Caveats
 
 - **Arch-tool icons** are recreations/substitutions — the originals live in the separate *Arch Identity and Logo 2025* Figma. Swap in official assets for production. (The brand **logo / wordmark / sparkle** lockups are now the official PNGs in `assets/`.)
-- **Non-semantic color ramps** — the full primitive palette (23 families, 50–950) is tokenized in `colors_and_type.css` from the source spec; every family runs the complete 50–950 range.
+- **Non-semantic color ramps** — the full primitive palette (23 families, 50–950) is tokenized in `tokens.json` from the source spec; every family runs the complete 50–950 range.
 - **Exact per-token corner-radius px** (`rounded-xs…xxlg`) are approximated; observed values in use (buttons 6, cards 8) are correct.
 - **Fonts** — **Lato** (the primary UI typeface) is **self-hosted** from `/fonts` across all 7 weights (Thin → Black, incl. Medium & SemiBold) with italics, under the SIL Open Font License (`fonts/OFL.txt`). **DM Mono** loads from the Google Fonts CDN (mono numerals only); download its `.ttf` if you need a fully offline build.
 
@@ -167,7 +163,7 @@ The aesthetic is **clean industrial SaaS**: white surfaces, hairline borders, a 
   - Named scale `$spacing-xxsm (4)` → `xxhg (80)`
   - Workhorses: 8 / 12 / 16 / 20 / 24 / 32
 - **Corner radius** — small and consistent.
-  - Buttons & inputs **6px** (`rounded-md`)
+  - Buttons & inputs **4px** (`rounded-sm`)
   - Cards & containers **8px** (`rounded-lg`)
   - Scale runs `xs 2 → xxlg 16`; nothing is fully pill-shaped except toggles/dots
 - **Borders over shadows** — separate surfaces with hairlines, not elevation.
@@ -205,8 +201,25 @@ The aesthetic is **clean industrial SaaS**: white surfaces, hairline borders, a 
 
 ## Components
 
-Exported React component (available on `window.Test20260602_dc5014` via `_ds_bundle.js`):
+Exported React component (available on `window.Test20260602_dc5014` via `components/bundle.js`):
 
-- **Badge** — `components/02-Badge/`. Wraps `.afx-badge`; props `tone` (neutral/success/warning/error/info), `dot`, `iconLeft`. Text always renders UPPERCASE.
+- **Badge** — `components/Badge/`. Wraps `.afx-badge`; props `tone` (neutral/success/warning/error/info), `dot`, `iconLeft`. Text always renders UPPERCASE.
 
-Everything else — buttons, inputs, alerts, tabs, toggle, checkbox/radio, cards, nav — ships as CSS-only classes in `components.css`; apply the `.afx-*` classes directly. Buttons are the token-driven system: `.afx-btn` + one `afx-v-*` variant + one `afx-btn--*` appearance. The Web App Template is a full app-shell prototype composed from all of these.
+Everything else — buttons, inputs, alerts, tabs, toggle, checkbox/radio, cards, nav — ships as CSS-only classes in `components/bundle.css`; apply the `.afx-*` classes directly. Buttons are the token-driven system: `.afx-btn` + one `afx-v-*` variant + one `afx-btn--*` appearance. The Web App Template is a full app-shell prototype composed from all of these.
+
+---
+
+## Consuming this system (generated — do not edit)
+
+- **Slides deck:** copy `project/fonts/Lato-Thin.ttf`, `project/fonts/Lato-ThinItalic.ttf`, `project/fonts/Lato-Light.ttf`, `project/fonts/Lato-LightItalic.ttf`, `project/fonts/Lato-Regular.ttf`, `project/fonts/Lato-Italic.ttf`, `project/fonts/Lato-Medium.ttf`, `project/fonts/Lato-MediumItalic.ttf`, `project/fonts/Lato-SemiBold.ttf`, `project/fonts/Lato-SemiBoldItalic.ttf`, `project/fonts/Lato-Bold.ttf`, `project/fonts/Lato-BoldItalic.ttf`, `project/fonts/Lato-Black.ttf` and `project/fonts/Lato-BlackItalic.ttf` to the same path under the deck’s `project/ds/<folder>/`, and name each in the deck’s faces; a deck loads no stylesheet or script of the system. Read colors and type from `project/tokens.json`.
+- **Design canvas:** copy `project/tokens.css`, `project/components/bundle.css` and `project/components/bundle.js` in full, each to the same path under the canvas’s `project/ds/<folder>/` (`project/tokens.css` lands on `project/ds/<folder>/tokens.css`). Load the stylesheets in this order, before the script. `project/tokens.css` names these fonts by relative path: `project/fonts/Lato-Thin.ttf`, `project/fonts/Lato-ThinItalic.ttf`, `project/fonts/Lato-Light.ttf`, `project/fonts/Lato-LightItalic.ttf`, `project/fonts/Lato-Regular.ttf`, `project/fonts/Lato-Italic.ttf`, `project/fonts/Lato-Medium.ttf`, `project/fonts/Lato-MediumItalic.ttf`, `project/fonts/Lato-SemiBold.ttf`, `project/fonts/Lato-SemiBoldItalic.ttf`, `project/fonts/Lato-Bold.ttf`, `project/fonts/Lato-BoldItalic.ttf`, `project/fonts/Lato-Black.ttf` and `project/fonts/Lato-BlackItalic.ttf`. Copy each to the same path under the canvas’s `project/ds/<folder>/` too. The token values themselves are in `project/tokens.json`. `project/components/bundle.js` defines `window.Test20260602_dc5014`: mount a component with `<x-import component-from-global-scope="Test20260602_dc5014.<Comp>" …>`. To use one of this system’s components, copy, in full, every file of the system its preview page loads and every file its scripts fetch, each to the same path under the canvas’s `project/ds/<folder>/`. This row names the files every page loads; a row below names the rest for a component whose page names files beyond those: load a stylesheet or script among them as the page does, after this row’s files.
+- **Alert** (`project/components/Alert/preview.html`) also loads `project/preview/card.css`.
+- **Badge** (`project/components/Badge/preview.html`) also loads `project/preview/card.css`.
+- **Button** (`project/components/Button/preview.html`) also loads `project/preview/card.css`.
+- **Iconography** (`project/components/Iconography/preview.html`) also loads `project/preview/card.css` and the twelve glyph PNGs in `project/assets/icons/`.
+- **Logo** (`project/components/Logo/preview.html`) also loads `project/preview/card.css`, `project/assets/arch-logo.svg`, `project/assets/arch-logo-flat.svg`, `project/assets/arch-logo-white.svg`, `project/assets/arch-sparkle.png`, `project/assets/arch-wordmark.png` and `project/assets/arch-systems-lockup.png`.
+- **MetricWidget** (`project/components/MetricWidget/preview.html`) also loads `project/preview/card.css`.
+- **SelectionControls** (`project/components/SelectionControls/preview.html`) also loads `project/preview/card.css`.
+- **SidebarNav** (`project/components/SidebarNav/preview.html`) also loads `project/preview/card.css`.
+- **Tabs** (`project/components/Tabs/preview.html`) also loads `project/preview/card.css`.
+- **TextInput** (`project/components/TextInput/preview.html`) also loads `project/preview/card.css`.

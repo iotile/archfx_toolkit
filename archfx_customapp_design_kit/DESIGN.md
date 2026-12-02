@@ -2,9 +2,9 @@
 
 **Version 1.3.0** · Last updated 2026-07-28 · Source: *ArchFX Elements V2* (Figma)
 
-> **Custom apps only — NOT for production code.**
+> **Custom Apps only — NOT for production code.**
 > A deliberately simplified version of the ArchFX design system, built so customers and
-> internal teams can generate **custom apps, prototypes and mockups** with AI tools.
+> internal teams can generate **Custom Apps, and prototypes and mockups of them,** with AI tools.
 > The components here are **not** a match for the production ArchFX webapp: do not copy
 > from this system into production, and do not treat it as a reference for how production
 > is built.
@@ -148,7 +148,7 @@ Apply type via classes, not raw font-size:
 **Spacing** `--space-*`: `xxsm 4 · xsm 8 · sm 12 · md 16 · lg 20 · xlg 24 · xxlg 28 · hg 32 · xhg 40 · xxhg 80`. Workhorses: 8 / 12 / 16 / 20 / 24 / 32.
 
 **Radius** `--radius-*`: `xs 2 · sm 4 · md 6 · lg 8 · xlg 12 · xxlg 16 · pill 999`.
-Buttons & inputs = `md` (6px); cards & containers = `lg` (8px). Only toggles/dots are pill.
+Buttons & inputs = `sm` (4px); cards & containers = `lg` (8px). Only toggles/dots are pill.
 
 **Elevation** `--shadow-*`: `xs · sm · md · lg`. Favor hairline borders; shadows stay soft.
 

@@ -1,0 +1,39 @@
+<!-- @dsCard height=340 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; }
+  body { width: 960px; height: 340px; background: var(--bg-app); position: relative; overflow: hidden; }
+  svg { position: absolute; left: 0; top: 0; }
+  .b500 { fill: var(--brand-500); }
+  .b900 { fill: var(--brand-900); }
+  .vivid { fill: var(--brand-vivid-500); }
+  .tint { fill: var(--brand-50); }
+  .tile { rx: var(--radius-lg); }
+  .rule { stroke: var(--border-default); stroke-width: 1; }
+  .name { position: absolute; left: 48px; top: 152px; margin: 0; font-family: var(--font-sans); font-weight: var(--fw-medium); font-size: 64px; line-height: .95; color: var(--fg-default); white-space: nowrap; }
+  .tag { position: absolute; left: 48px; top: 290px; margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--fg-muted); }
+</style>
+</head>
+<body>
+<svg width="960" height="340" viewBox="0 0 960 340" aria-hidden="true">
+  <!--
+    blocks: brand-500 400×104, brand-900 160×104, brand-vivid-500 120×104, brand-50 160×104; corners radius-lg; gaps space-xsm (8)
+    arrangement: top-band skeleton (the name is too wide for the 440px zone) — a strip of unequal bands, the brand blue largest, inset space-hg×1.5 (48) to 912
+    pattern: a few hairline rules in border-default crossing the blocks — "Borders over shadows: separate surfaces with 1px hairline borders"
+    scales: band height 104 = 80 + 24 (space-xxhg + space-xlg); rule pitch space-hg (32); name a space-xlg (24) step below the band
+  -->
+  <rect class="b500 tile" x="48"  y="24" width="400" height="104"/>
+  <rect class="b900 tile" x="456" y="24" width="160" height="104"/>
+  <rect class="vivid tile" x="624" y="24" width="120" height="104"/>
+  <rect class="tint tile" x="752" y="24" width="160" height="104"/>
+  <line class="rule" x1="48" y1="56.5" x2="912" y2="56.5"/>
+  <line class="rule" x1="48" y1="88.5" x2="912" y2="88.5"/>
+  <line class="rule" x1="48" y1="120.5" x2="912" y2="120.5"/>
+</svg>
+<h1 class="name">ArchFX Design System -<br>Custom Apps Version</h1>
+<p class="tag">A reusable design system for ArchFX custom apps by Arch Systems.</p>
+</body>
+</html>
